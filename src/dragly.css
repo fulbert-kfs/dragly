@@ -1,0 +1,5 @@
+.dragly-dragging { cursor: grabbing !important; opacity: .96; z-index: 1000; }
+.dragly-placeholder { border: 2px dashed rgba(0,0,0,.2); border-radius: 8px; background: rgba(0,0,0,.04); }
+.dragly-ghost { opacity: .35; }
+.dragly-over { outline: 2px dashed currentColor; outline-offset: -2px; }
+.dragly-sorting { cursor: grabbing !important; }

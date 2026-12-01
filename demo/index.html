@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Dragly, bibliothèque JavaScript de drag and drop ultra simple. Démo interactive, API claire, zéro dépendance." />
+  <title>Dragly, drag and drop ultra simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero" id="top">
+      <span class="eyebrow" data-i18n="eyebrow">dragly / zero dependency</span>
+      <h1 data-i18n-html="hero_title">Le drag and drop,<br>sans la complexité.</h1>
+      <p class="lead" data-i18n="hero_lead">Une API en une ligne pour déplacer, déposer et trier. Souris, tactile, clavier, grilles, cross-list, clone, auto-scroll et animations FLIP, sans sacrifier la simplicité.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demos" data-i18n="cta_demo">Tester les démos</a>
+        <a class="btn" href="#api" data-i18n="cta_api">Voir l’API</a>
+        <button class="btn" id="copy-install" type="button" aria-label="Copier la commande d'installation"><span class="mono">npm i dragly</span></button>
+        <button class="btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Points clés">
+      <div class="metric"><strong data-i18n="m1v">1 ligne</strong><span data-i18n="m1l">pour démarrer</span></div>
+      <div class="metric"><strong data-i18n="m2v">0 dep</strong><span data-i18n="m2l">runtime, ESM/CJS/IIFE</span></div>
+      <div class="metric"><strong data-i18n="m3v">A11y</strong><span data-i18n="m3l">clavier + aria-live</span></div>
+      <div class="metric"><strong data-i18n="m4v">Avancé</strong><span data-i18n="m4l">clone, seuil, auto-init</span></div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="demos_title">Démos interactives</h2>
+          <p data-i18n="demos_desc">Chaque bloc montre un cas réel. Même API simple, plus de capacités.</p>
+        </div>
+      </div>
+
+      <div class="demo-grid">
+        <article class="card">
+          <h3 data-i18n="card1_title">Déplacement libre</h3>
+          <p><code>dragify('.free-tile', { bounds: 'parent', threshold: 4 })</code></p>
+          <div class="playground" id="free-area">
+            <div class="tile free-tile" id="free" style="width:180px;position:absolute;left:1rem;top:1rem;" data-i18n="free_any">Glisse-moi partout</div>
+            <div class="tile free-tile" id="free-axis" style="width:180px;position:absolute;left:1rem;top:5.5rem;" data-i18n="free_x">Axe X seulement</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="card2_title">Dropzone avec capture</h3>
+          <p><code>dropify('#bin', { accept: '.trash', canDrop, capture: true })</code></p>
+          <div class="playground-grid">
+            <div class="playground" style="display:flex;align-items:center;justify-content:center;">
+              <div class="tile trash" id="trash-item" data-i18n="trash">Dépose-moi</div>
+            </div>
+            <div class="dropzone" id="bin" aria-label="Zone de dépôt">
+              <div class="hint" data-i18n="drop_hint">Dépose ici</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="card3_title">Liste triable + clavier</h3>
+          <p><code>sortify('#list', { item: 'li' })</code>, <span data-i18n="card3_hint">focus puis flèches/Home/End</span></p>
+          <div class="playground">
+            <ul class="sort-list" id="list" aria-label="Liste triable">
+              <li class="sortable-item" data-i18n="l1">Concevoir l’API</li>
+              <li class="sortable-item" data-i18n="l2">Écrire les tests</li>
+              <li class="sortable-item" data-i18n="l3">Polir la démo</li>
+              <li class="sortable-item" data-i18n="l4">Publier sur npm</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="card4_title">Grille triable FLIP</h3>
+          <p><code>sortify('#grid', { item: '.sortable-item' })</code></p>
+          <div class="playground">
+            <div class="sort-grid" id="grid" aria-label="Grille triable">
+              <div class="sortable-item">01</div><div class="sortable-item">02</div><div class="sortable-item">03</div>
+              <div class="sortable-item">04</div><div class="sortable-item">05</div><div class="sortable-item">06</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="kanban_title">Kanban cross-list + clone</h2>
+          <p data-i18n-html="kanban_desc">Même <code>group</code>, clone depuis la palette, auto-scroll près des bords, Escape pour annuler.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kanban">
+          <div class="kanban-col">
+            <h4 data-i18n="col_palette">Palette (clone)</h4>
+            <ul class="kanban-list" id="palette" aria-label="Palette">
+              <li class="sortable-item" data-i18n="k1">Idée</li>
+              <li class="sortable-item" data-i18n="k2">Bug</li>
+              <li class="sortable-item" data-i18n="k3">Feature</li>
+            </ul>
+          </div>
+          <div class="kanban-col">
+            <h4 data-i18n="col_todo">À faire</h4>
+            <ul class="kanban-list" id="todo" aria-label="À faire">
+              <li class="sortable-item" data-i18n="k4">Spécifier le README</li>
+              <li class="sortable-item" data-i18n="k5">Ajouter les types .d.ts</li>
+            </ul>
+          </div>
+          <div class="kanban-col">
+            <h4 data-i18n="col_done">Terminé</h4>
+            <ul class="kanban-list" id="done" aria-label="Terminé">
+              <li class="sortable-item" data-i18n="k6">API dragify/dropify</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="api_title">API minimale</h2>
+          <p data-i18n="api_desc">Simple par défaut, options avancées seulement quand tu en as besoin.</p>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table class="api-table">
+          <thead><tr><th data-i18n="th_fn">Fonction</th><th data-i18n="th_role">Rôle</th><th data-i18n="th_opts">Options clés</th></tr></thead>
+          <tbody>
+            <tr><td><code>dragify(target, opts)</code></td><td data-i18n="api_drag">Déplacer un ou plusieurs éléments</td><td><code>handle, bounds, axis, threshold, delay, scroll, keyboard, revert</code></td></tr>
+            <tr><td><code>dropify(target, opts)</code></td><td data-i18n="api_drop">Créer une zone de dépôt</td><td><code>accept, canDrop, capture, onDrop/onReject</code></td></tr>
+            <tr><td><code>sortify(target, opts)</code></td><td data-i18n="api_sort">Trier liste/grille/kanban</td><td><code>item, group, pull:'clone', animation, scroll, threshold, delay</code></td></tr>
+            <tr><td><code>autoInit()</code></td><td data-i18n="api_auto">Initialiser via data attributes</td><td><code>data-dragly, data-dragly-group, data-dragly-options</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footer">Dragly, MIT. Zéro dépendance. Souris, tactile, clavier.</span>
+      <span class="mono">dragify() · dropify() · sortify()</span>
+    </footer>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
