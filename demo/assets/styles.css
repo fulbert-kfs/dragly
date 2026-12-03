@@ -493,7 +493,7 @@ html {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
-.drop-origin { display: grid; place-items: center; min-height: 232px; }
+.drop-origin { display: grid; place-items: center; min-height: 232px; overflow: visible; }
 .dropzone {
   display: grid;
   place-items: center;
