@@ -1,5 +1,5 @@
 import { dragify, dropify, sortify } from '../src/index.js';
-import { examples } from './examples.js';
+import { examples } from './demo-examples.js';
 
 const byId = (id) => document.getElementById(id);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -193,7 +193,7 @@ function initCopy() {
 }
 
 /* ---------------------------------------------------------
-   Code tabs: rendered from demo/examples.js so cards and code
+   Code tabs: rendered from demo-examples.js so cards and code
    never drift apart.
    --------------------------------------------------------- */
 const escapeHtml = (str) => str

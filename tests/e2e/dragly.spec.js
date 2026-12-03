@@ -14,7 +14,7 @@ async function drag(page, from, to, steps = 25) {
 
 test.describe('dragly demo', () => {
   test('drags freely', async ({ page }) => {
-    await page.goto('/demo/index.html');
+    await page.goto('/docs/demo.html');
     const box = page.locator('#free');
     await box.scrollIntoViewIfNeeded();
     const before = await box.boundingBox();
@@ -29,7 +29,7 @@ test.describe('dragly demo', () => {
   });
 
   test('drops into zone and captures', async ({ page }) => {
-    await page.goto('/demo/index.html');
+    await page.goto('/docs/demo.html');
     const item = page.locator('#trash-item');
     const zone = page.locator('#bin');
     await drag(page, item, zone, 30);
@@ -38,7 +38,7 @@ test.describe('dragly demo', () => {
   });
 
   test('sorts list with pointer', async ({ page }) => {
-    await page.goto('/demo/index.html');
+    await page.goto('/docs/demo.html');
     const items = page.locator('#list li');
     const first = items.nth(0);
     const last = items.nth(3);

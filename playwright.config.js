@@ -9,7 +9,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npx vite --host 127.0.0.1 --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173/demo/index.html',
+    url: 'http://127.0.0.1:4173/docs/demo.html',
     reuseExistingServer: !process.env.CI,
   },
 });
