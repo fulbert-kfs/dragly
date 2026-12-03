@@ -125,7 +125,7 @@ function initHeroDemo() {
   const drop = byId('hero-drop');
   if (!stage || !card || !drop) return;
 
-  dragify(card, {
+  const instance = dragify(card, {
     bounds: stage,
     threshold: 3,
     onEnd({ zone }) {
@@ -135,22 +135,19 @@ function initHeroDemo() {
         const hint = drop.querySelector('small');
         if (label) label.textContent = 'déposé ✓';
         if (hint) hint.textContent = 'dropify() a reçu la carte';
+        setTimeout(() => instance.resetPosition(true), 420);
         setTimeout(() => {
           drop.classList.remove('is-filled');
           if (label) label.textContent = 'dropify()';
           if (hint) hint.textContent = 'Dépose la carte ici';
-        }, 1800);
+        }, 1900);
       }
     },
   });
 
   dropify(drop, { accept: '#hero-drag' });
 
-  const reset = () => {
-    card.style.transform = '';
-    if (typeof card.resetPosition === 'function') card.resetPosition();
-  };
-  stage.addEventListener('dblclick', reset);
+  stage.addEventListener('dblclick', () => instance.resetPosition(true));
 }
 
 function initQuickList() {

@@ -54,7 +54,7 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
+      <div class="wrap hero-stack">
         <div class="hero-copy">
           <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span>Documentation · v1.0</p>
           <h1 class="reveal" style="--d:.05s">Le drag and drop,<br><span class="accent-text">sans la complexité.</span></h1>
@@ -73,34 +73,41 @@
             <li>0 dépendance runtime</li>
             <li>6,7 KB gzip</li>
             <li>TypeScript inclus</li>
+            <li>Clavier + tactile</li>
           </ul>
         </div>
 
-        <div class="hero-stage reveal" id="hero-stage" style="--d:.12s" aria-label="Démo interactive de drag and drop">
-          <span class="stage-tag">live demo</span>
-          <div class="hero-card" id="hero-drag">
-            <div class="hero-card-head">
-              <span class="mini-chip">dragify()</span>
-              <span class="grip" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="5" cy="8" r="1.1"/><circle cx="11" cy="8" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="11" cy="12" r="1.1"/></svg>
-              </span>
-            </div>
-            <strong>Déplace-moi</strong>
-            <span class="hero-card-sub">Souris, tactile ou clavier</span>
+        <div class="hero-stage reveal" id="hero-stage" style="--d:.14s" aria-label="Démo interactive de drag and drop">
+          <div class="stage-chrome">
+            <span class="stage-tag">live demo</span>
+            <span class="stage-step">01 · glisse la carte</span>
           </div>
 
-          <div class="hero-drop" id="hero-drop">
-            <span class="drop-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            </span>
-            <span class="hero-drop-label">dropify()</span>
-            <small>Dépose la carte ici</small>
+          <div class="stage-inner">
+            <div class="hero-card" id="hero-drag">
+              <div class="hero-card-head">
+                <span class="mini-chip">dragify()</span>
+                <span class="grip" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="5" cy="8" r="1.1"/><circle cx="11" cy="8" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="11" cy="12" r="1.1"/></svg>
+                </span>
+              </div>
+              <strong>Déplace-moi</strong>
+              <span class="hero-card-sub">Souris, tactile ou clavier</span>
+            </div>
+
+            <div class="hero-drop" id="hero-drop">
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <span class="hero-drop-label">dropify()</span>
+              <small>Dépose la carte ici</small>
+            </div>
           </div>
 
           <div class="stage-foot">
             <code>dragify('#hero-drag', { bounds: '#hero-stage' })</code>
+            <span class="stage-kbd"><kbd>Tab</kbd> puis <kbd>Espace</kbd></span>
           </div>
-          <p class="stage-hint"><kbd>Tab</kbd> puis <kbd>Espace</kbd> pour le clavier</p>
         </div>
       </div>
     </section>
