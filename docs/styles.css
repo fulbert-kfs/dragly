@@ -427,8 +427,8 @@ p:last-child { margin-bottom: 0; }
     ),
     radial-gradient(58% 52% at 30% 2%, color-mix(in srgb, #2ee08a 42%, transparent), transparent 70%),
     radial-gradient(56% 48% at 69% -2%, color-mix(in srgb, #8bffd1 36%, transparent), transparent 72%);
-  filter: blur(36px) saturate(132%);
-  opacity: 0.64;
+  filter: blur(38px) saturate(108%);
+  opacity: 0.55;
   transform-origin: 50% 0;
   transform: translate3d(-3%, 0, 0) skewY(-3deg);
   mask-image: linear-gradient(
@@ -447,8 +447,8 @@ p:last-child { margin-bottom: 0; }
 }
 
 [data-theme="dark"] .hero::after {
-  opacity: 0.82;
-  filter: blur(40px) saturate(145%);
+  opacity: 0.72;
+  filter: blur(42px) saturate(118%);
 }
 
 @keyframes auroraDrift {
@@ -466,7 +466,7 @@ p:last-child { margin-bottom: 0; }
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.62;
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.9) 4%,
@@ -491,19 +491,19 @@ p:last-child { margin-bottom: 0; }
     repeating-linear-gradient(
       96deg,
       transparent 0 54px,
-      color-mix(in srgb, #3affa6 30%, transparent) 54px 66px,
+      color-mix(in srgb, #3affa6 22%, transparent) 54px 66px,
       transparent 66px 122px
     ),
     linear-gradient(
       90deg,
       transparent 2%,
-      color-mix(in srgb, #2ee08a 34%, transparent) 20%,
-      color-mix(in srgb, #8bffd1 30%, transparent) 46%,
-      color-mix(in srgb, #16c79a 32%, transparent) 70%,
+      color-mix(in srgb, #2ee08a 26%, transparent) 20%,
+      color-mix(in srgb, #8bffd1 23%, transparent) 46%,
+      color-mix(in srgb, #16c79a 24%, transparent) 70%,
       transparent 96%
     );
-  filter: blur(34px) saturate(135%);
-  opacity: 0.55;
+  filter: blur(38px) saturate(112%);
+  opacity: 0.48;
   transform-origin: 50% 50%;
   animation: auroraWave 18s ease-in-out infinite alternate;
 }
@@ -513,7 +513,7 @@ p:last-child { margin-bottom: 0; }
 .aurora-wave:nth-child(2) {
   top: 186px;
   height: clamp(160px, 18vw, 250px);
-  opacity: 0.45;
+  opacity: 0.4;
   animation-duration: 23s;
   animation-delay: -6s;
 }
@@ -521,27 +521,27 @@ p:last-child { margin-bottom: 0; }
 .aurora-wave:nth-child(3) {
   top: 330px;
   height: clamp(140px, 15vw, 210px);
-  opacity: 0.38;
+  opacity: 0.34;
   animation-duration: 29s;
   animation-delay: -12s;
   background:
     repeating-linear-gradient(
       94deg,
       transparent 0 46px,
-      color-mix(in srgb, #b6ffe3 26%, transparent) 46px 56px,
+      color-mix(in srgb, #b6ffe3 20%, transparent) 46px 56px,
       transparent 56px 104px
     ),
     linear-gradient(
       90deg,
       transparent 4%,
-      color-mix(in srgb, #8bffd1 30%, transparent) 28%,
-      color-mix(in srgb, #2ee08a 32%, transparent) 62%,
+      color-mix(in srgb, #8bffd1 23%, transparent) 28%,
+      color-mix(in srgb, #2ee08a 24%, transparent) 62%,
       transparent 94%
     );
 }
 
-[data-theme="dark"] .hero-aurora { opacity: 0.86; }
-[data-theme="dark"] .aurora-wave { filter: blur(38px) saturate(150%); }
+[data-theme="dark"] .hero-aurora { opacity: 0.74; }
+[data-theme="dark"] .aurora-wave { filter: blur(40px) saturate(118%); }
 
 @keyframes auroraWave {
   0%   { transform: translate3d(-4.5%, 0, 0) rotate(-3.2deg) scaleY(0.9) scaleX(1); }
