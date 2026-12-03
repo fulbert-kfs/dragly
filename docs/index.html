@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Documentation complète de Dragly : installer, déplacer, déposer, trier, gérer le clavier, l'accessibilité, le tactile et le cross-list. De A à Z." />
+  <meta name="theme-color" content="#f5f5f7" />
+  <title>Dragly, documentation</title>
+  <meta property="og:title" content="Dragly, documentation" />
+  <meta property="og:description" content="Le drag and drop en trois fonctions. Guide complet, recettes et référence API." />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('dragly-docs-theme');
+        const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+      } catch { /* noop */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Dragly, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor"><circle cx="6" cy="6" r="1.7"/><circle cx="14" cy="6" r="1.7"/><circle cx="6" cy="14" r="1.7"/><circle cx="14" cy="14" r="1.7"/></svg>
+        </span>
+        <span class="brand-name">dragly</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="#install">Démarrage</a>
+        <a href="#api">API</a>
+        <a href="#recipes">Recettes</a>
+        <a href="#a11y">Accessibilité</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Basculer le thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 13.5A8.5 8.5 0 1 1 10.5 3.6a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+        </button>
+        <a class="btn btn-secondary btn-sm nav-demo" href="../demo/index.html">Démo</a>
+        <button class="icon-btn burger" id="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span>Documentation · v1.0</p>
+          <h1 class="reveal" style="--d:.05s">Le drag and drop,<br><span class="accent-text">sans la complexité.</span></h1>
+          <p class="lead reveal" style="--d:.1s">Trois fonctions, zéro dépendance runtime, et tout ce qu'il faut pour déplacer, déposer et trier. Ce guide couvre l'installation, l'API complète, les recettes et l'accessibilité, de A à Z.</p>
+          <div class="hero-actions reveal" style="--d:.15s">
+            <a class="btn btn-primary" href="#install">Commencer</a>
+            <a class="btn btn-secondary" href="#api">Explorer l'API</a>
+            <button class="copy-pill" type="button" data-copy="npm i dragly" aria-label="Copier la commande npm i dragly">
+              <code>npm i dragly</code>
+              <span class="copy-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7"/></svg>
+              </span>
+            </button>
+          </div>
+          <ul class="hero-meta reveal" style="--d:.2s">
+            <li>0 dépendance runtime</li>
+            <li>6,7 KB gzip</li>
+            <li>TypeScript inclus</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage reveal" id="hero-stage" style="--d:.12s" aria-label="Démo interactive de drag and drop">
+          <span class="stage-tag">live demo</span>
+          <div class="hero-card" id="hero-drag">
+            <div class="hero-card-head">
+              <span class="mini-chip">dragify()</span>
+              <span class="grip" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><circle cx="5" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="5" cy="8" r="1.1"/><circle cx="11" cy="8" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="11" cy="12" r="1.1"/></svg>
+              </span>
+            </div>
+            <strong>Déplace-moi</strong>
+            <span class="hero-card-sub">Souris, tactile ou clavier</span>
+          </div>
+
+          <div class="hero-drop" id="hero-drop">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span class="hero-drop-label">dropify()</span>
+            <small>Dépose la carte ici</small>
+          </div>
+
+          <div class="stage-foot">
+            <code>dragify('#hero-drag', { bounds: '#hero-stage' })</code>
+          </div>
+          <p class="stage-hint"><kbd>Tab</kbd> puis <kbd>Espace</kbd> pour le clavier</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="why">
+      <header class="section-head reveal">
+        <p class="kicker">Pourquoi Dragly</p>
+        <h2>Petit par choix.<br>Complet par défaut.</h2>
+        <p class="section-lead">L'API reste minuscule, mais les comportements qui comptent vraiment sont déjà là : tactile, clavier, animations, cross-list, clone et accessibilité.</p>
+      </header>
+
+      <div class="bento">
+        <article class="panel bento-card bento-a reveal">
+          <span class="bento-eyebrow">API</span>
+          <h3>Trois verbes, une promesse.</h3>
+          <p>Tout part de trois intentions claires.</p>
+          <div class="verb-list">
+            <span class="verb"><code>dragify</code> déplacer</span>
+            <span class="verb"><code>dropify</code> déposer</span>
+            <span class="verb"><code>sortify</code> trier</span>
+          </div>
+        </article>
+
+        <article class="panel bento-card bento-b reveal">
+          <span class="bento-eyebrow">Poids</span>
+          <div class="big-stat"><span>0</span><small>dépendance<br>runtime</small></div>
+          <p>Environ 6,7 KB gzip. Aucun moteur, aucun framework, aucun polyfill.</p>
+        </article>
+
+        <article class="panel bento-card reveal">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-7 5-7 8 0s5 7 8 0"/></svg>
+          </span>
+          <h3>Fluide</h3>
+          <p>FLIP, placeholder animé et auto-scroll. Les éléments suivent le doigt, pas une durée figée.</p>
+        </article>
+
+        <article class="panel bento-card reveal">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9"/></svg>
+          </span>
+          <h3>Accessible</h3>
+          <p>Clavier complet, rôles ARIA, annonces aria-live et respect de <code>prefers-reduced-motion</code>.</p>
+        </article>
+
+        <article class="panel bento-card reveal">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v9M8 12.5c0 4 2 5 4.5 5H16a4 4 0 0 0 4-4v-2.5"/><path d="M8 3.5a2 2 0 0 1 2 2v4"/></svg>
+          </span>
+          <h3>Tactile</h3>
+          <p><code>threshold</code> et <code>delay</code> évitent de voler le scroll sur mobile. Le drag commence quand l'intention est claire.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="install">
+      <header class="section-head reveal">
+        <p class="kicker">Démarrage</p>
+        <h2>En ligne en trois étapes.</h2>
+        <p class="section-lead">Pas de build obligatoire, pas de configuration. Installe, importe, initialise.</p>
+      </header>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Installer</h3>
+            <p>Choisis npm ou le CDN. Le CSS est optionnel : tout fonctionne sans lui, il ajoute seulement les états visuels.</p>
+            <div class="code-grid">
+              <figure class="code">
+                <figcaption><span>terminal</span><button class="code-copy" type="button">Copier</button></figcaption>
+                <pre><code>npm install dragly</code></pre>
+              </figure>
+              <figure class="code">
+                <figcaption><span>style optionnel</span><button class="code-copy" type="button">Copier</button></figcaption>
+                <pre><code><span class="tok-k">import</span> <span class="tok-s">'dragly/style.css'</span>;</code></pre>
+              </figure>
+            </div>
+            <p class="note">En CDN : <code>&lt;script src="https://unpkg.com/dragly/dist/dragly.min.js"&gt;&lt;/script&gt;</code>, puis <code>dragly.dragify(...)</code>.</p>
+          </div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Initialiser</h3>
+            <p>Une ligne suffit pour démarrer. Les options ne servent que lorsque le comportement par défaut ne suffit pas.</p>
+            <figure class="code">
+              <figcaption><span>app.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-k">import</span> { dragify, dropify, sortify } <span class="tok-k">from</span> <span class="tok-s">'dragly'</span>;
+
+<span class="tok-f">dragify</span>(<span class="tok-s">'.card'</span>, { bounds: <span class="tok-s">'parent'</span>, threshold: <span class="tok-n">4</span> });
+<span class="tok-f">dropify</span>(<span class="tok-s">'#bin'</span>, { accept: <span class="tok-s">'.card'</span>, capture: <span class="tok-k">true</span> });
+<span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, { item: <span class="tok-s">'li'</span>, animation: <span class="tok-n">180</span> });</code></pre>
+            </figure>
+            <p class="note">Appelle l'initialisation après le rendu du DOM. En React, fais-le dans un <code>useEffect</code>, et pense à <code>destroy()</code> au démontage.</p>
+          </div>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Utiliser</h3>
+            <p>Glisse une ligne, ou utilise <kbd>Tab</kbd> puis les flèches. C'est le même composant que dans la vraie vie.</p>
+            <div class="demo-panel">
+              <div class="demo-bar"><span class="demo-label">Liste triable</span><span class="demo-hint">glisser ou clavier</span></div>
+              <ol class="doc-list" id="quick-list" aria-label="Liste de démonstration triable">
+                <li class="doc-list-item"><span class="drag-grip" aria-hidden="true">⠿</span><span>Concevoir l'API</span><span class="item-tail">01</span></li>
+                <li class="doc-list-item"><span class="drag-grip" aria-hidden="true">⠿</span><span>Écrire les tests</span><span class="item-tail">02</span></li>
+                <li class="doc-list-item"><span class="drag-grip" aria-hidden="true">⠿</span><span>Polir la démo</span><span class="item-tail">03</span></li>
+                <li class="doc-list-item"><span class="drag-grip" aria-hidden="true">⠿</span><span>Publier sur npm</span><span class="item-tail">04</span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="api">
+      <header class="section-head reveal">
+        <p class="kicker">Référence</p>
+        <h2>L'API, en entier.</h2>
+        <p class="section-lead">Chaque option, chaque callback, chaque méthode. Les défauts sont pensés pour être les bons.</p>
+      </header>
+
+      <div class="docs-layout">
+        <aside class="toc reveal" aria-label="Sommaire de la référence">
+          <p class="toc-title">Sur cette page</p>
+          <a href="#dragify">dragify()</a>
+          <a href="#dropify">dropify()</a>
+          <a href="#sortify">sortify()</a>
+          <a href="#autoinit">autoInit()</a>
+          <a href="#methods">Méthodes</a>
+        </aside>
+
+        <div class="docs-body">
+          <article class="api-block reveal" id="dragify">
+            <div class="api-head">
+              <div>
+                <p class="kicker">Déplacer</p>
+                <h3>dragify()</h3>
+              </div>
+              <span class="api-badge">Draggable</span>
+            </div>
+            <p class="api-desc">Rend un ou plusieurs éléments déplaçables. Accepte un sélecteur, un <code>Element</code>, une <code>NodeList</code> ou un tableau. Retourne une instance, ou un tableau d'instances quand la cible en contient plusieurs.</p>
+
+            <figure class="code">
+              <figcaption><span>signature</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-f">dragify</span>(target, options?) <span class="tok-k">→</span> Draggable | Draggable[]</code></pre>
+            </figure>
+
+            <h4>Options</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Option</th><th>Type</th><th>Défaut</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>handle</code></td><td><code>string | null</code></td><td><code>null</code></td><td>Sélecteur de la poignée qui démarre le drag.</td></tr>
+                  <tr><td><code>bounds</code></td><td><code>'parent' | 'window' | string | Element</code></td><td><code>null</code></td><td>Limite le déplacement à une zone.</td></tr>
+                  <tr><td><code>axis</code></td><td><code>'both' | 'x' | 'y'</code></td><td><code>'both'</code></td><td>Verrouille un axe.</td></tr>
+                  <tr><td><code>threshold</code></td><td><code>number</code></td><td><code>0</code></td><td>Distance en px avant de démarrer le drag.</td></tr>
+                  <tr><td><code>delay</code></td><td><code>number</code></td><td><code>0</code></td><td>Délai en ms avant de démarrer, utile sur mobile.</td></tr>
+                  <tr><td><code>delayOnTouchOnly</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Applique le délai uniquement au tactile.</td></tr>
+                  <tr><td><code>revert</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Retour animé si le drop échoue ou sort de toute zone.</td></tr>
+                  <tr><td><code>scroll</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Auto-scroll quand le pointeur approche d'un bord.</td></tr>
+                  <tr><td><code>scrollThreshold</code></td><td><code>number</code></td><td><code>40</code></td><td>Distance du bord qui déclenche l'auto-scroll, en px.</td></tr>
+                  <tr><td><code>scrollSpeed</code></td><td><code>number</code></td><td><code>18</code></td><td>Vitesse maximale de l'auto-scroll.</td></tr>
+                  <tr><td><code>keyboard</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Active le déplacement au clavier.</td></tr>
+                  <tr><td><code>keyboardStep</code></td><td><code>number</code></td><td><code>20</code></td><td>Pas des flèches en px (×4 avec Maj).</td></tr>
+                  <tr><td><code>announcements</code></td><td><code>object</code></td><td><code>null</code></td><td>Textes aria-live : <code>pick</code>, <code>move</code>, <code>drop</code>, <code>cancel</code>.</td></tr>
+                  <tr><td><code>dragClass</code></td><td><code>string</code></td><td><code>'dragly-dragging'</code></td><td>Classe appliquée pendant le drag.</td></tr>
+                  <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Désactive l'instance dès la création.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Callbacks</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Callback</th><th>Payload</th></tr></thead>
+                <tbody>
+                  <tr><td><code>onStart</code></td><td><code>{ el, x, y, event, pointerType }</code></td></tr>
+                  <tr><td><code>onDrag</code></td><td><code>{ el, x, y, zone, event, pointerType }</code></td></tr>
+                  <tr><td><code>onEnd</code></td><td><code>{ el, x, y, zone, event, pointerType, cancelled }</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout">
+              <strong>Bon à savoir</strong>
+              <p><code>dragify</code> utilise <code>transform</code> pour déplacer l'élément. Évite d'appliquer ta propre transformation CSS sur la même cible : mets plutôt l'élément dans un wrapper si tu as besoin d'un scale permanent.</p>
+            </div>
+
+            <figure class="code">
+              <figcaption><span>exemple complet</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-k">const</span> card = <span class="tok-f">dragify</span>(<span class="tok-s">'#card'</span>, {
+  handle: <span class="tok-s">'.card-head'</span>,
+  bounds: <span class="tok-s">'parent'</span>,
+  axis: <span class="tok-s">'both'</span>,
+  threshold: <span class="tok-n">4</span>,
+  revert: <span class="tok-k">true</span>,
+  onEnd({ zone, cancelled }) {
+    <span class="tok-k">if</span> (cancelled) <span class="tok-f">console</span>.log(<span class="tok-s">'annulé'</span>);
+    <span class="tok-k">else if</span> (zone) <span class="tok-f">console</span>.log(<span class="tok-s">'déposé sur'</span>, zone);
+  },
+});
+
+<span class="tok-c">// remettre à la position d'origine avec animation</span>
+card.<span class="tok-f">resetPosition</span>(<span class="tok-k">true</span>);</code></pre>
+            </figure>
+          </article>
+
+          <article class="api-block reveal" id="dropify">
+            <div class="api-head">
+              <div>
+                <p class="kicker">Déposer</p>
+                <h3>dropify()</h3>
+              </div>
+              <span class="api-badge">DropZone</span>
+            </div>
+            <p class="api-desc">Déclare une zone de dépôt. La détection se fait au centre de l'élément déplacé, et la dernière zone enregistrée gagne en cas de chevauchement.</p>
+
+            <figure class="code">
+              <figcaption><span>signature</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-f">dropify</span>(target, options?) <span class="tok-k">→</span> DropZone | DropZone[]</code></pre>
+            </figure>
+
+            <h4>Options</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Option</th><th>Type</th><th>Défaut</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>accept</code></td><td><code>string | null</code></td><td><code>null</code></td><td>Sélecteur CSS que l'élément doit matcher.</td></tr>
+                  <tr><td><code>canDrop</code></td><td><code>(ctx) =&gt; boolean</code></td><td><code>null</code></td><td>Règle métier synchrone : <code>{ item, zone, drag, event }</code>.</td></tr>
+                  <tr><td><code>capture</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Déplace l'élément dans la zone après un drop accepté.</td></tr>
+                  <tr><td><code>hoverClass</code></td><td><code>string</code></td><td><code>'dragly-over'</code></td><td>Classe appliquée quand un élément survole la zone.</td></tr>
+                  <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Désactive la zone.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Callbacks</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Callback</th><th>Payload</th></tr></thead>
+                <tbody>
+                  <tr><td><code>onEnter</code></td><td><code>{ item, zone, drag }</code></td></tr>
+                  <tr><td><code>onLeave</code></td><td><code>{ item, zone, drag }</code></td></tr>
+                  <tr><td><code>onDrop</code></td><td><code>{ item, zone, event, drag }</code></td></tr>
+                  <tr><td><code>onReject</code></td><td><code>{ item, zone, event, drag }</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="demo-panel">
+              <div class="demo-bar"><span class="demo-label">Dropzone avec capture</span><button class="mini-reset" id="doc-reset" type="button">Réinitialiser</button></div>
+              <div class="drop-demo">
+                <div class="drop-source">
+                  <div class="doc-token doc-trash" id="doc-trash">Dépose-moi</div>
+                </div>
+                <div class="doc-bin" id="doc-bin">
+                  <span class="doc-bin-hint">Dépose ici</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="code">
+              <figcaption><span>règles de drop</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-f">dragify</span>(<span class="tok-s">'.file'</span>, { revert: <span class="tok-k">true</span>, threshold: <span class="tok-n">4</span> });
+
+<span class="tok-f">dropify</span>(<span class="tok-s">'#drop'</span>, {
+  accept: <span class="tok-s">'.file'</span>,
+  canDrop: ({ item }) <span class="tok-k">=&gt;</span> item.dataset.type === <span class="tok-s">'image'</span>,
+  capture: <span class="tok-k">true</span>,
+  onReject({ zone }) { zone.classList.<span class="tok-f">add</span>(<span class="tok-s">'is-error'</span>); },
+  onDrop({ item }) { <span class="tok-f">upload</span>(item); },
+});</code></pre>
+            </figure>
+          </article>
+
+          <article class="api-block reveal" id="sortify">
+            <div class="api-head">
+              <div>
+                <p class="kicker">Trier</p>
+                <h3>sortify()</h3>
+              </div>
+              <span class="api-badge">Sortable</span>
+            </div>
+            <p class="api-desc">Rend une liste, une grille ou un kanban réordonnable. Le layout est détecté automatiquement : vertical, horizontal ou grille. Le FLIP et le placeholder animé sont intégrés.</p>
+
+            <figure class="code">
+              <figcaption><span>signature</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-f">sortify</span>(target, options?) <span class="tok-k">→</span> Sortable | Sortable[]</code></pre>
+            </figure>
+
+            <h4>Options</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Option</th><th>Type</th><th>Défaut</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>item</code></td><td><code>string</code></td><td><code>':scope &gt; *'</code></td><td>Sélecteur des enfants triables.</td></tr>
+                  <tr><td><code>handle</code></td><td><code>string | null</code></td><td><code>null</code></td><td>Poignée qui démarre le tri.</td></tr>
+                  <tr><td><code>group</code></td><td><code>string | object</code></td><td><code>null</code></td><td>Cross-list : <code>{ name, pull, put }</code>. <code>pull: 'clone'</code> duplique.</td></tr>
+                  <tr><td><code>threshold</code></td><td><code>number</code></td><td><code>0</code></td><td>Distance en px avant de démarrer.</td></tr>
+                  <tr><td><code>delay</code></td><td><code>number</code></td><td><code>0</code></td><td>Délai en ms (tactile par défaut).</td></tr>
+                  <tr><td><code>animation</code></td><td><code>number</code></td><td><code>180</code></td><td>Durée du FLIP en ms. <code>0</code> désactive.</td></tr>
+                  <tr><td><code>scroll</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Auto-scroll pendant le tri.</td></tr>
+                  <tr><td><code>scrollThreshold</code></td><td><code>number</code></td><td><code>40</code></td><td>Distance du bord en px.</td></tr>
+                  <tr><td><code>scrollSpeed</code></td><td><code>number</code></td><td><code>18</code></td><td>Vitesse maximale.</td></tr>
+                  <tr><td><code>dragClass</code></td><td><code>string</code></td><td><code>'dragly-sorting'</code></td><td>Classe de l'élément en cours de tri.</td></tr>
+                  <tr><td><code>placeholderClass</code></td><td><code>string</code></td><td><code>'dragly-placeholder'</code></td><td>Classe du placeholder animé.</td></tr>
+                  <tr><td><code>ghostClass</code></td><td><code>string</code></td><td><code>'dragly-ghost'</code></td><td>Classe de la source quand on clone.</td></tr>
+                  <tr><td><code>announcements</code></td><td><code>object</code></td><td><code>null</code></td><td>Textes aria-live : <code>pick</code>, <code>move</code>, <code>drop</code>, <code>cancel</code>.</td></tr>
+                  <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Désactive l'instance.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Payload de tri</h4>
+            <figure class="code">
+              <figcaption><span>onStart / onSort / onEnd</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code>{
+  list, item, from, to, order,
+  event, pointerType,
+  oldIndex, newIndex,
+  clone, cancelled,
+}</code></pre>
+            </figure>
+
+            <div class="demo-panel">
+              <div class="demo-bar"><span class="demo-label">Grille FLIP</span><span class="demo-hint">glisse les tuiles</span></div>
+              <div class="doc-grid" id="doc-grid" aria-label="Grille triable de démonstration">
+                <div class="grid-tile">01</div>
+                <div class="grid-tile">02</div>
+                <div class="grid-tile">03</div>
+                <div class="grid-tile">04</div>
+                <div class="grid-tile">05</div>
+                <div class="grid-tile">06</div>
+              </div>
+            </div>
+
+            <h4 id="methods">Méthodes</h4>
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Méthode</th><th>Retour</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>order()</code></td><td><code>HTMLElement[]</code></td><td>Éléments triables dans l'ordre courant.</td></tr>
+                  <tr><td><code>toArray(attr = 'id')</code></td><td><code>string[]</code></td><td>Valeurs d'attribut dans l'ordre courant.</td></tr>
+                  <tr><td><code>sort(order, attr = 'id')</code></td><td><code>this</code></td><td>Réordonne selon une liste de valeurs.</td></tr>
+                  <tr><td><code>serialize(attr = 'id')</code></td><td><code>{ order }</code></td><td>Objet prêt à sauvegarder.</td></tr>
+                  <tr><td><code>resetPosition(animate = false)</code></td><td><code>void</code></td><td><code>dragify</code> uniquement : replace l'élément à son origine.</td></tr>
+                  <tr><td><code>enable()</code> / <code>disable()</code></td><td><code>this</code></td><td>Toutes les instances. Active ou suspend les interactions.</td></tr>
+                  <tr><td><code>destroy()</code></td><td><code>void</code></td><td>Toutes les instances. Retire les listeners et l'état ARIA.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="code">
+              <figcaption><span>persister l'ordre</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code><span class="tok-k">const</span> list = <span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, { item: <span class="tok-s">'li'</span> });
+
+<span class="tok-k">const</span> saved = JSON.<span class="tok-f">parse</span>(localStorage.<span class="tok-f">getItem</span>(<span class="tok-s">'order'</span>) || <span class="tok-s">'[]'</span>);
+<span class="tok-k">if</span> (saved.length) list.<span class="tok-f">sort</span>(saved, <span class="tok-s">'data-id'</span>);
+
+list.opts.onEnd = ({ order }) <span class="tok-k">=&gt;</span>
+  localStorage.<span class="tok-f">setItem</span>(<span class="tok-s">'order'</span>, JSON.<span class="tok-f">stringify</span>(order.<span class="tok-f">map</span>(el <span class="tok-k">=&gt;</span> el.dataset.id)));</code></pre>
+            </figure>
+          </article>
+
+          <article class="api-block reveal" id="autoinit">
+            <div class="api-head">
+              <div>
+                <p class="kicker">Sans build</p>
+                <h3>autoInit()</h3>
+              </div>
+              <span class="api-badge">Data attributes</span>
+            </div>
+            <p class="api-desc">Pour le HTML statique, le CDN ou les pages sans bundler. <code>autoInit()</code> est explicite : rien ne s'initialise tant que tu ne l'appelles pas.</p>
+
+            <div class="table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Attribut</th><th>Valeurs</th><th>Rôle</th></tr></thead>
+                <tbody>
+                  <tr><td><code>data-dragly</code></td><td><code>drag</code>, <code>drop</code>, <code>sort</code></td><td>Type d'instance à créer.</td></tr>
+                  <tr><td><code>data-dragly-group</code></td><td><code>string</code></td><td>Raccourci pour <code>group</code> sur un sortable.</td></tr>
+                  <tr><td><code>data-dragly-options</code></td><td><code>JSON</code></td><td>Options complètes, parsées en JSON.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="code">
+              <figcaption><span>html + js</span><button class="code-copy" type="button">Copier</button></figcaption>
+              <pre><code>&lt;ul data-dragly=<span class="tok-s">"sort"</span> data-dragly-group=<span class="tok-s">"kanban"</span>
+    data-dragly-options=<span class="tok-s">'{"item":"li","animation":180}'</span>&gt;
+  &lt;li&gt;Un&lt;/li&gt;
+  &lt;li&gt;Deux&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script type=<span class="tok-s">"module"</span>&gt;
+  <span class="tok-k">import</span> { autoInit } <span class="tok-k">from</span> <span class="tok-s">'dragly'</span>;
+  <span class="tok-f">autoInit</span>();
+&lt;/script&gt;</code></pre>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="recipes">
+      <header class="section-head reveal">
+        <p class="kicker">Recettes</p>
+        <h2>Prêt à copier.</h2>
+        <p class="section-lead">Les cas réels, avec le code minimal et une démo quand c'est utile.</p>
+      </header>
+
+      <div class="recipes">
+        <article class="panel recipe recipe-wide reveal">
+          <div class="recipe-head">
+            <div>
+              <p class="kicker">Cross-list</p>
+              <h3>Kanban avec palette clone</h3>
+            </div>
+            <span class="api-badge">group</span>
+          </div>
+          <p>Une palette qui clone, des colonnes qui acceptent. La source reste en place, l'élément déposé est une copie.</p>
+          <div class="demo-panel kanban-panel">
+            <div class="kanban-demo">
+              <div class="kcol">
+                <h4>Palette</h4>
+                <ul class="klist" id="doc-palette" aria-label="Palette de cartes">
+                  <li class="klabel klabel-palette">Idée</li>
+                  <li class="klabel klabel-palette">Bug</li>
+                  <li class="klabel klabel-palette">Feature</li>
+                </ul>
+              </div>
+              <div class="kcol">
+                <h4>À faire</h4>
+                <ul class="klist" id="doc-todo" aria-label="Colonne à faire">
+                  <li class="klabel">Spécifier le README</li>
+                  <li class="klabel">Ajouter les types</li>
+                </ul>
+              </div>
+              <div class="kcol">
+                <h4>Terminé</h4>
+                <ul class="klist" id="doc-done" aria-label="Colonne terminé">
+                  <li class="klabel">API dragify/dropify</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figure class="code">
+            <figcaption><span>kanban.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-f">sortify</span>(<span class="tok-s">'#palette'</span>, {
+  item: <span class="tok-s">'li'</span>,
+  group: { name: <span class="tok-s">'kanban'</span>, pull: <span class="tok-s">'clone'</span>, put: <span class="tok-k">false</span> },
+});
+
+<span class="tok-f">sortify</span>(<span class="tok-s">'#todo'</span>, { item: <span class="tok-s">'li'</span>, group: <span class="tok-s">'kanban'</span> });
+<span class="tok-f">sortify</span>(<span class="tok-s">'#done'</span>, { item: <span class="tok-s">'li'</span>, group: <span class="tok-s">'kanban'</span> });</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel recipe reveal">
+          <div class="recipe-head"><div><p class="kicker">Mobile</p><h3>Ne pas voler le scroll</h3></div></div>
+          <p>Un seuil avant de démarrer, et un appui long sur tactile. Le scroll de la page reste naturel.</p>
+          <figure class="code">
+            <figcaption><span>touch.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, {
+  item: <span class="tok-s">'li'</span>,
+  threshold: <span class="tok-n">6</span>,
+  delay: <span class="tok-n">120</span>,
+  delayOnTouchOnly: <span class="tok-k">true</span>,
+});</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel recipe reveal">
+          <div class="recipe-head"><div><p class="kicker">Annulation</p><h3>Échap, toujours</h3></div></div>
+          <p>Pendant un drag ou un tri, <kbd>Échap</kbd> restaure l'état. Le callback reçoit <code>cancelled: true</code>.</p>
+          <figure class="code">
+            <figcaption><span>cancel.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, {
+  item: <span class="tok-s">'li'</span>,
+  onEnd({ cancelled, oldIndex }) {
+    <span class="tok-k">if</span> (cancelled) <span class="tok-f">console</span>.log(<span class="tok-s">'retour à'</span>, oldIndex);
+  },
+});</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel recipe reveal">
+          <div class="recipe-head"><div><p class="kicker">Style</p><h3>Classes et CSS optionnel</h3></div></div>
+          <p>Importe <code>dragly/style.css</code> pour les états de base, ou style les classes toi-même.</p>
+          <div class="class-list">
+            <code>dragly-dragging</code><span>élément libre en cours de drag</span>
+            <code>dragly-sorting</code><span>élément trié (porté)</span>
+            <code>dragly-placeholder</code><span>emplacement animé</span>
+            <code>dragly-ghost</code><span>source d'un clone</span>
+            <code>dragly-over</code><span>zone survolée</span>
+          </div>
+          <figure class="code">
+            <figcaption><span>custom.css</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code>.dragly-placeholder {
+  border: <span class="tok-n">2</span>px dashed currentColor;
+  border-radius: <span class="tok-n">12</span>px;
+  background: color-mix(in srgb, currentColor <span class="tok-n">8</span>%, transparent);
+}</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel recipe reveal">
+          <div class="recipe-head"><div><p class="kicker">Poignée</p><h3>Drag contrôlé</h3></div></div>
+          <p>Quand une carte contient des boutons ou du texte sélectionnable, limite le drag à une poignée.</p>
+          <figure class="code">
+            <figcaption><span>handle.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-f">dragify</span>(<span class="tok-s">'.card'</span>, { handle: <span class="tok-s">'.card-head'</span> });
+<span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, {
+  item: <span class="tok-s">'li'</span>,
+  handle: <span class="tok-s">'.drag-grip'</span>,
+});</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel recipe reveal">
+          <div class="recipe-head"><div><p class="kicker">React</p><h3>Intégration propre</h3></div></div>
+          <p>Initialise après le rendu, détruis au démontage. L'API reste vanilla, donc le wrapper tient en quelques lignes.</p>
+          <figure class="code">
+            <figcaption><span>Sortable.jsx</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-k">import</span> { useEffect, useRef } <span class="tok-k">from</span> <span class="tok-s">'react'</span>;
+<span class="tok-k">import</span> { sortify } <span class="tok-k">from</span> <span class="tok-s">'dragly'</span>;
+
+<span class="tok-k">export function</span> <span class="tok-f">List</span>({ items }) {
+  <span class="tok-k">const</span> ref = <span class="tok-f">useRef</span>(<span class="tok-k">null</span>);
+  <span class="tok-f">useEffect</span>(() <span class="tok-k">=&gt;</span> {
+    <span class="tok-k">const</span> s = <span class="tok-f">sortify</span>(ref.current, { item: <span class="tok-s">'li'</span> });
+    <span class="tok-k">return</span> () <span class="tok-k">=&gt;</span> s.<span class="tok-f">destroy</span>();
+  }, []);
+  <span class="tok-k">return</span> &lt;ul ref={ref}&gt;{items.<span class="tok-f">map</span>(<span class="tok-f">renderItem</span>)}&lt;/ul&gt;;
+}</code></pre>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="a11y">
+      <header class="section-head reveal">
+        <p class="kicker">Accessibilité</p>
+        <h2>Utilisable sans souris.</h2>
+        <p class="section-lead">Le clavier n'est pas une option ajoutée après coup. Il fait partie du comportement par défaut.</p>
+      </header>
+
+      <div class="a11y-grid">
+        <article class="panel reveal">
+          <h3>dragify</h3>
+          <div class="keymap">
+            <div><kbd>Tab</kbd><span>focus sur l'élément</span></div>
+            <div><kbd>Espace</kbd><kbd>Entrée</kbd><span>saisir, puis déposer</span></div>
+            <div><kbd>←↑→↓</kbd><span>déplacer de 20 px</span></div>
+            <div><kbd>Maj</kbd><span>+ flèche : pas de 80 px</span></div>
+            <div><kbd>Échap</kbd><span>annuler et revenir</span></div>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <h3>sortify</h3>
+          <div class="keymap">
+            <div><kbd>Tab</kbd><span>focus sur un élément</span></div>
+            <div><kbd>←↑→↓</kbd><span>déplacer dans la liste</span></div>
+            <div><kbd>Home</kbd><kbd>End</kbd><span>début, fin</span></div>
+            <div><kbd>Échap</kbd><span>annuler le tri en cours</span></div>
+          </div>
+          <p class="note">Les éléments reçoivent automatiquement <code>tabindex="0"</code> et <code>role="listitem"</code>. La liste reçoit <code>role="list"</code> si elle n'en a pas.</p>
+        </article>
+
+        <article class="panel panel-wide reveal">
+          <h3>ARIA et annonces</h3>
+          <p>Un élément en cours de déplacement porte <code>aria-grabbed="true"</code>. Les messages sont envoyés dans une région <code>aria-live="polite"</code> créée automatiquement. Tu peux les adapter sans changer le comportement :</p>
+          <figure class="code">
+            <figcaption><span>announcements.js</span><button class="code-copy" type="button">Copier</button></figcaption>
+            <pre><code><span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, {
+  item: <span class="tok-s">'li'</span>,
+  announcements: {
+    pick: ({ index, total }) <span class="tok-k">=&gt;</span> <span class="tok-s">`Élément ${index + 1} sur ${total} saisi.`</span>,
+    move: ({ index, total }) <span class="tok-k">=&gt;</span> <span class="tok-s">`Position ${index + 1} sur ${total}.`</span>,
+    drop: ({ index, total }) <span class="tok-k">=&gt;</span> <span class="tok-s">`Déposé en position ${index + 1} sur ${total}.`</span>,
+    cancel: <span class="tok-s">'Tri annulé.'</span>,
+  },
+});</code></pre>
+          </figure>
+        </article>
+
+        <article class="panel reveal">
+          <h3>Mouvement réduit</h3>
+          <p>Si <code>prefers-reduced-motion</code> est actif, le FLIP est désactivé. Le drag reste direct, sans animation décorative.</p>
+          <p class="note">Ton propre CSS peut suivre le même signal pour les transitions de page et les entrées de sections.</p>
+        </article>
+
+        <article class="panel reveal">
+          <h3>Bonnes pratiques</h3>
+          <ul class="check-list">
+            <li>Un <code>threshold</code> sur mobile pour ne pas bloquer le scroll.</li>
+            <li>Un <code>handle</code> si la carte contient des contrôles interactifs.</li>
+            <li>Des libellés explicites : le texte de l'élément est lu par le clavier.</li>
+            <li><code>destroy()</code> au démontage d'un composant.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="typescript">
+      <header class="section-head reveal">
+        <p class="kicker">TypeScript</p>
+        <h2>Des types, pas du bruit.</h2>
+        <p class="section-lead">Les déclarations sont fournies avec le package. Les options et les payloads sont typés.</p>
+      </header>
+
+      <div class="panel ts-panel reveal">
+        <figure class="code">
+          <figcaption><span>list.ts</span><button class="code-copy" type="button">Copier</button></figcaption>
+          <pre><code><span class="tok-k">import</span> { sortify, <span class="tok-k">type</span> SortableOptions } <span class="tok-k">from</span> <span class="tok-s">'dragly'</span>;
+
+<span class="tok-k">const</span> options: SortableOptions = {
+  item: <span class="tok-s">'li'</span>,
+  animation: <span class="tok-n">180</span>,
+  onEnd({ item, newIndex }) {
+    <span class="tok-f">console</span>.log(item.textContent, newIndex);
+  },
+};
+
+<span class="tok-k">const</span> list = <span class="tok-f">sortify</span>(<span class="tok-s">'#list'</span>, options);
+
+<span class="tok-c">// helpers typés</span>
+<span class="tok-k">const</span> ids: <span class="tok-k">string</span>[] = list.<span class="tok-f">toArray</span>(<span class="tok-s">'data-id'</span>);</code></pre>
+        </figure>
+        <div class="ts-meta">
+          <span><code>types</code> inclus dans le package</span>
+          <span><code>dist/index.d.ts</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="faq">
+      <header class="section-head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>Les questions qui reviennent.</h2>
+      </header>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Est-ce que Dragly fonctionne avec React, Vue ou Svelte ?</summary>
+          <p>Oui. Dragly est vanilla et ne dépend d'aucun framework. Initialise après le rendu, par exemple dans <code>useEffect</code> ou <code>onMounted</code>, et appelle <code>destroy()</code> au démontage pour retirer les listeners.</p>
+        </details>
+        <details>
+          <summary>Pourquoi mon élément saute au premier drag ?</summary>
+          <p>Dragly écrit <code>transform</code> sur l'élément. Si ton CSS applique déjà un <code>translate</code>, un <code>scale</code> ou une animation de transformation sur la même cible, les deux se remplacent. Utilise un wrapper pour les transformations permanentes.</p>
+        </details>
+        <details>
+          <summary>Comment sauvegarder l'ordre d'une liste ?</summary>
+          <p>Donne un identifiant stable à chaque élément (<code>data-id</code> ou <code>id</code>), puis utilise <code>toArray()</code> après un tri et <code>sort()</code> au chargement. La recette complète est dans la section API.</p>
+        </details>
+        <details>
+          <summary>Faut-il importer le CSS ?</summary>
+          <p>Non. Le comportement fonctionne sans feuille de style. <code>dragly/style.css</code> ajoute seulement des états visuels de base : placeholder, ghost, curseur et survol de zone. Tu peux aussi styler les classes toi-même.</p>
+        </details>
+        <details>
+          <summary>Quelle différence avec SortableJS ?</summary>
+          <p>Dragly couvre trois intentions dans une API minuscule : déplacer librement, déposer, trier. Il inclut aussi le drag libre, les dropzones et le clavier, sans plugins ni dépendances. SortableJS reste plus riche pour des besoins très avancés ou un écosystème de plugins.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça marche avec le Shadow DOM ?</summary>
+          <p>Pas officiellement. Les sélecteurs et la délégation d'événements sont pensés pour le document principal. Pour un composant isolé, initialise Dragly à l'intérieur du shadow root avec les éléments concernés, en vérifiant les cas de drop entre racines.</p>
+        </details>
+        <details>
+          <summary>Comment désactiver temporairement le drag ?</summary>
+          <p>Chaque instance expose <code>enable()</code> et <code>disable()</code>. Tu peux aussi passer <code>disabled: true</code> à la création, ou appeler <code>destroy()</code> pour retirer complètement les listeners.</p>
+        </details>
+        <details>
+          <summary>Quelles sont les limites assumées ?</summary>
+          <p>Pas de virtualisation, pas de multi-sélection, pas de wrapper framework officiel, pas de support Shadow DOM garanti. Dragly vise les cas courants en vanilla, pas les moteurs de DnD complexes.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="cta-panel reveal">
+        <div>
+          <p class="kicker">C'est parti</p>
+          <h2>Prêt à glisser ?</h2>
+          <p>Une installation, trois fonctions, et ton interface devient manipulable.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="copy-pill copy-pill-lg" type="button" data-copy="npm i dragly" aria-label="Copier la commande npm i dragly">
+            <code>npm i dragly</code>
+            <span class="copy-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8v.7"/></svg>
+            </span>
+          </button>
+          <a class="btn btn-primary" href="../demo/index.html">Ouvrir la démo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor"><circle cx="6" cy="6" r="1.7"/><circle cx="14" cy="6" r="1.7"/><circle cx="6" cy="14" r="1.7"/><circle cx="14" cy="14" r="1.7"/></svg>
+        </span>
+        <span>dragly</span>
+      </div>
+      <p class="footer-note">MIT. 0 dépendance runtime. Souris, tactile, clavier.</p>
+      <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="#install">Démarrage</a>
+        <a href="#api">API</a>
+        <a href="../demo/index.html">Démo</a>
+        <a href="https://www.npmjs.com/package/dragly">npm</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

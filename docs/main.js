@@ -1,0 +1,248 @@
+import { dragify, dropify, sortify } from '../src/index.js';
+
+const byId = (id) => document.getElementById(id);
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/* ---------------------------------------------------------
+   Theme: follows the system until the user makes a choice.
+   --------------------------------------------------------- */
+function initTheme() {
+  const root = document.documentElement;
+  const btn = byId('theme-toggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const apply = (theme) => {
+    root.dataset.theme = theme;
+    btn?.setAttribute(
+      'aria-label',
+      theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'
+    );
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
+  };
+
+  apply(root.dataset.theme || 'light');
+
+  btn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('dragly-docs-theme', next); } catch { /* noop */ }
+  });
+}
+
+/* ---------------------------------------------------------
+   Navigation
+   --------------------------------------------------------- */
+function initNav() {
+  const burger = byId('nav-burger');
+  const links = byId('nav-links');
+
+  burger?.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  });
+
+  $$('#nav-links a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger?.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Scroll reveal, cancelled for reduced motion.
+   --------------------------------------------------------- */
+function initReveal() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = $$('.reveal');
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  items.forEach((el) => io.observe(el));
+}
+
+/* ---------------------------------------------------------
+   Copy buttons
+   --------------------------------------------------------- */
+async function copyText(text, button, label = 'Copier') {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.classList.add('is-copied');
+    const hasIcon = !!button.querySelector('.copy-ico');
+    if (!hasIcon) {
+      button.textContent = 'Copié ✓';
+      setTimeout(() => {
+        button.classList.remove('is-copied');
+        button.textContent = label;
+      }, 1400);
+    } else {
+      setTimeout(() => button.classList.remove('is-copied'), 1400);
+    }
+  } catch { /* clipboard unavailable */ }
+}
+
+function initCopy() {
+  $$('.code-copy').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.closest('.code')?.querySelector('pre code');
+      if (code) copyText(code.textContent.trim(), btn);
+    });
+  });
+
+  $$('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isPill = btn.classList.contains('copy-pill');
+      const ico = btn.querySelector('.copy-ico');
+      const original = ico?.innerHTML;
+      copyText(btn.dataset.copy, btn, isPill ? 'Copier' : undefined);
+      if (isPill && ico) {
+        ico.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+        setTimeout(() => { if (original) ico.innerHTML = original; }, 1400);
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   Demos
+   --------------------------------------------------------- */
+function initHeroDemo() {
+  const stage = byId('hero-stage');
+  const card = byId('hero-drag');
+  const drop = byId('hero-drop');
+  if (!stage || !card || !drop) return;
+
+  dragify(card, {
+    bounds: stage,
+    threshold: 3,
+    onEnd({ zone }) {
+      if (zone) {
+        drop.classList.add('is-filled');
+        const label = drop.querySelector('.hero-drop-label');
+        const hint = drop.querySelector('small');
+        if (label) label.textContent = 'déposé ✓';
+        if (hint) hint.textContent = 'dropify() a reçu la carte';
+        setTimeout(() => {
+          drop.classList.remove('is-filled');
+          if (label) label.textContent = 'dropify()';
+          if (hint) hint.textContent = 'Dépose la carte ici';
+        }, 1800);
+      }
+    },
+  });
+
+  dropify(drop, { accept: '#hero-drag' });
+
+  const reset = () => {
+    card.style.transform = '';
+    if (typeof card.resetPosition === 'function') card.resetPosition();
+  };
+  stage.addEventListener('dblclick', reset);
+}
+
+function initQuickList() {
+  const list = byId('quick-list');
+  if (!list) return;
+  sortify(list, { item: 'li', animation: 180 });
+}
+
+function initDocDropzone() {
+  const token = byId('doc-trash');
+  const bin = byId('doc-bin');
+  const reset = byId('doc-reset');
+  if (!token || !bin) return;
+
+  dragify(token, { revert: true, threshold: 2 });
+
+  dropify(bin, {
+    accept: '.doc-token',
+    capture: true,
+    onDrop({ item, zone }) {
+      const hint = zone.querySelector('.doc-bin-hint');
+      hint?.remove();
+      item.textContent = 'Déposé ✓';
+      item.setAttribute('aria-label', 'Déposé');
+      token.classList.add('is-captured');
+    },
+    onReject({ zone }) {
+      zone.classList.add('dragly-reject');
+      setTimeout(() => zone.classList.remove('dragly-reject'), 380);
+    },
+  });
+
+  reset?.addEventListener('click', () => {
+    token.classList.remove('is-captured');
+    token.textContent = 'Dépose-moi';
+    token.setAttribute('aria-label', 'Élément à déposer');
+    token.style.transform = '';
+    if (typeof token.resetPosition === 'function') token.resetPosition();
+
+    const source = $('.drop-source');
+    if (source && !source.contains(token)) source.appendChild(token);
+    if (!bin.querySelector('.doc-bin-hint')) {
+      const hint = document.createElement('span');
+      hint.className = 'doc-bin-hint';
+      hint.textContent = 'Dépose ici';
+      bin.appendChild(hint);
+    }
+  });
+}
+
+function initGrid() {
+  const grid = byId('doc-grid');
+  if (!grid) return;
+  sortify(grid, { item: '.grid-tile', animation: 180 });
+}
+
+function initKanban() {
+  const palette = byId('doc-palette');
+  const todo = byId('doc-todo');
+  const done = byId('doc-done');
+  if (!palette || !todo || !done) return;
+
+  sortify(palette, {
+    item: 'li',
+    animation: 180,
+    group: { name: 'kanban', pull: 'clone', put: false },
+  });
+  sortify(todo, { item: 'li', animation: 180, group: 'kanban' });
+  sortify(done, { item: 'li', animation: 180, group: 'kanban' });
+}
+
+function initSmoothAnchors() {
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id === '#') return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', id);
+    });
+  });
+}
+
+initTheme();
+initNav();
+initReveal();
+initCopy();
+initHeroDemo();
+initQuickList();
+initDocDropzone();
+initGrid();
+initKanban();
+initSmoothAnchors();
