@@ -63,6 +63,17 @@ function initReveal() {
     return;
   }
 
+  // The hero, including the live canvas, materializes on load as one piece.
+  // Scrolling must not gate the canvas when it sits below the fold.
+  const heroItems = items.filter((el) => el.closest('.hero'));
+  const scrollItems = items.filter((el) => !el.closest('.hero'));
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      heroItems.forEach((el) => el.classList.add('is-visible'));
+    });
+  });
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -71,7 +82,7 @@ function initReveal() {
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
-  items.forEach((el) => io.observe(el));
+  scrollItems.forEach((el) => io.observe(el));
 }
 
 /* ---------------------------------------------------------
