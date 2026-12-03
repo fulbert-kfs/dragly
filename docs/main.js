@@ -119,6 +119,39 @@ function initCopy() {
 /* ---------------------------------------------------------
    Demos
    --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   Hero canvas: pointer light, direct 1:1, no idle loop.
+   --------------------------------------------------------- */
+function initStageAmbience() {
+  const stage = byId('hero-stage');
+  if (!stage) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+
+  const render = () => {
+    frame = 0;
+    stage.style.setProperty('--mx', `${x}px`);
+    stage.style.setProperty('--my', `${y}px`);
+  };
+
+  const track = (event) => {
+    const rect = stage.getBoundingClientRect();
+    x = event.clientX - rect.left;
+    y = event.clientY - rect.top;
+    if (!frame) frame = requestAnimationFrame(render);
+  };
+
+  stage.addEventListener('pointerenter', (event) => {
+    track(event);
+    stage.classList.add('is-engaged');
+  });
+  stage.addEventListener('pointermove', track);
+  stage.addEventListener('pointerleave', () => stage.classList.remove('is-engaged'));
+}
+
 function initHeroDemo() {
   const stage = byId('hero-stage');
   const card = byId('hero-drag');
@@ -128,7 +161,9 @@ function initHeroDemo() {
   const instance = dragify(card, {
     bounds: stage,
     threshold: 3,
+    onStart() { stage.classList.add('is-dragging'); },
     onEnd({ zone }) {
+      stage.classList.remove('is-dragging');
       if (zone) {
         drop.classList.add('is-filled');
         const label = drop.querySelector('.hero-drop-label');
@@ -237,6 +272,7 @@ initTheme();
 initNav();
 initReveal();
 initCopy();
+initStageAmbience();
 initHeroDemo();
 initQuickList();
 initDocDropzone();
