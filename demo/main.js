@@ -126,25 +126,6 @@ function initTheme() {
 }
 
 /* ---------------------------------------------------------
-   Mobile navigation
-   --------------------------------------------------------- */
-function initNav() {
-  const burger = byId('nav-burger');
-  const links = byId('nav-links');
-  if (!burger || !links) return;
-
-  const setOpen = (open) => {
-    links.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-  };
-
-  burger.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
-  links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-}
-
-/* ---------------------------------------------------------
    i18n
    --------------------------------------------------------- */
 function applyI18n() {
@@ -220,6 +201,61 @@ const escapeHtml = (str) => str
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;');
 
+/* A tiny dependency-free highlighter, just enough for the three
+   languages the demo ships. Tokens are escaped before wrapping. */
+const RULES = {
+  html: [
+    [/<!--[\s\S]*?-->/y, 'comment'],
+    [/<!DOCTYPE[^>]*>/iy, 'meta'],
+    [/<\/?[A-Za-z][\w:-]*/y, 'tag'],
+    [/\/?>/y, 'punct'],
+    [/[A-Za-z_:][\w.:-]*(?=\s*=)/y, 'attr'],
+    [/".*?"|'.*?'/y, 'string'],
+    [/=/y, 'punct'],
+  ],
+  css: [
+    [/\/\*[\s\S]*?\*\//y, 'comment'],
+    [/".*?"|'.*?'/y, 'string'],
+    [/@[\w-]+/y, 'keyword'],
+    [/#[0-9a-fA-F]{3,8}\b/y, 'number'],
+    [/[a-zA-Z-]+(?=\s*:)/y, 'property'],
+    [/-?\d*\.?\d+(?:px|rem|em|%|vw|vh|s|ms|deg|fr)?/y, 'number'],
+    [/[a-zA-Z-]+(?=\()/y, 'fn'],
+    [/[{}();:,]/y, 'punct'],
+  ],
+  js: [
+    [/\/\/[^\n]*|\/\*[\s\S]*?\*\//y, 'comment'],
+    [/`(?:[^`\\]|\\.)*`/y, 'string'],
+    [/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/y, 'string'],
+    [/\b(?:import|from|const|let|var|function|return|if|else|for|of|in|new|true|false|null|undefined|export|default|async|await|class|this)\b/y, 'keyword'],
+    [/\b\d+(?:\.\d+)?\b/y, 'number'],
+    [/\b[A-Za-z_$][\w$]*(?=\s*\()/y, 'fn'],
+    [/[{}()\[\];,.:=+\-*/<>!?&|]/y, 'punct'],
+  ],
+};
+
+function highlight(code, lang) {
+  const rules = RULES[lang];
+  if (!rules) return escapeHtml(code);
+
+  let out = '';
+  let i = 0;
+  outer: while (i < code.length) {
+    for (const [re, cls] of rules) {
+      re.lastIndex = i;
+      const match = re.exec(code);
+      if (match && match.index === i) {
+        out += `<span class="tok-${cls}">${escapeHtml(match[0])}</span>`;
+        i += match[0].length;
+        continue outer;
+      }
+    }
+    out += escapeHtml(code[i]);
+    i += 1;
+  }
+  return out;
+}
+
 function renderCodePanels() {
   $$('[data-code-slot]').forEach((slot) => {
     const example = examples[slot.dataset.codeSlot];
@@ -231,7 +267,7 @@ function renderCodePanels() {
       .join('');
 
     const panels = ['html', 'css', 'js']
-      .map((name) => `<pre class="code-body${name === first ? ' is-active' : ''}" data-lang-panel="${name}" role="tabpanel"><code>${escapeHtml(example[name])}</code></pre>`)
+      .map((name) => `<pre class="code-body${name === first ? ' is-active' : ''}" data-lang-panel="${name}" role="tabpanel"><code>${highlight(example[name], name)}</code></pre>`)
       .join('');
 
     slot.innerHTML = `
@@ -356,7 +392,6 @@ function initSortables() {
 }
 
 initTheme();
-initNav();
 renderCodePanels();
 initCodeUI();
 initCopy();
