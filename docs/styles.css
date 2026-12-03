@@ -157,16 +157,138 @@ code, pre, kbd, .mono { font-family: var(--font-mono); }
   font-weight: 600;
   font-size: 18px;
   letter-spacing: -0.03em;
+  perspective: 460px;
 }
 
 .brand-mark {
+  position: relative;
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: var(--text);
+  background:
+    linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--text) 94%, #fff) 0%,
+      var(--text) 46%,
+      color-mix(in srgb, var(--text) 90%, #000) 100%
+    );
   color: var(--bg);
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    1px 1px 0 color-mix(in srgb, var(--text) 78%, #000),
+    2px 2px 0 color-mix(in srgb, var(--text) 66%, #000),
+    3px 3px 0 color-mix(in srgb, var(--text) 54%, #000),
+    3px 5px 0 color-mix(in srgb, var(--text) 40%, #000),
+    0 7px 14px -4px rgba(0, 0, 0, 0.36);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+/* A single specular sweep makes the tile read as a physical object. */
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.72) 49%,
+    transparent 64%
+  );
+  background-size: 280% 100%;
+  background-position: 175% 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition:
+    background-position 0.7s var(--ease),
+    opacity 0.25s var(--ease);
+}
+
+.brand:hover .brand-mark {
+  transform: translate3d(-1px, -1.5px, 8px) rotateX(5deg) rotateY(-7deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    1px 1px 0 color-mix(in srgb, var(--text) 78%, #000),
+    2px 2px 0 color-mix(in srgb, var(--text) 66%, #000),
+    3px 3px 0 color-mix(in srgb, var(--text) 54%, #000),
+    4px 6px 0 color-mix(in srgb, var(--text) 40%, #000),
+    0 10px 22px -6px rgba(0, 0, 0, 0.42),
+    0 0 26px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.brand:hover .brand-mark::after {
+  opacity: 0.9;
+  background-position: -55% 0;
+}
+
+.logo-intro-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: logoIntro 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.logo-3d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  animation: logoFloat 7.5s ease-in-out infinite;
+}
+
+.logo-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 22px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 72%);
+  filter: blur(2px);
+  opacity: 0.8;
+  transform: translateX(-50%) translateZ(-12px);
+  pointer-events: none;
+}
+
+@keyframes logoIntro {
+  0%   { opacity: 0; transform: scale(0.72) translateY(-10px) rotateX(18deg); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateZ(4px) rotateX(7deg) rotateY(-8deg); }
+  50% { transform: translateZ(9px) rotateX(-4deg) rotateY(9deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro-wrap {
+    animation: none;
+  }
+  .logo-3d {
+    animation: none;
+    transform: translateZ(3px) rotateX(6deg) rotateY(-6deg);
+  }
+  .brand-mark::after {
+    display: none;
+  }
+  .brand:hover .brand-mark {
+    transform: none;
+  }
 }
 
 .nav-links {
@@ -749,6 +871,263 @@ p:last-child { margin-bottom: 0; }
 @keyframes successRing {
   0% { opacity: 0.9; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.07); }
+}
+
+/* ---------- Mascotte 3D du hero (desktop uniquement) ---------- */
+
+.hero-stage-wrap { position: relative; }
+
+.bonhomme {
+  --bx: 0px;
+  --bob: 0px;
+  --lean: 0deg;
+  --roll: 0deg;
+  --look-x: 0;
+  --look-y: 0;
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  z-index: 10;
+  display: none;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  transform: translate3d(calc(-50% + var(--bx)), var(--bob), 0) rotate(var(--lean));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* Shown only when JS confirms a non-touch desktop: no phone, no tablet. */
+.has-hero-buddy .bonhomme { display: block; }
+
+.bonhomme-shadow {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  z-index: 0;
+  width: 46px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.38), transparent 72%);
+  filter: blur(3px);
+  transform: translateX(-50%);
+}
+
+.bonhomme-body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 27%,
+    #5f616a 0%,
+    #3a3b42 30%,
+    #232429 58%,
+    #101014 84%,
+    #07070a 100%
+  );
+  box-shadow:
+    inset 0 -9px 16px rgba(0, 0, 0, 0.55),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.16),
+    inset -5px -6px 14px rgba(0, 0, 0, 0.45),
+    0 9px 18px -6px rgba(0, 0, 0, 0.5);
+  transform-origin: 50% 100%;
+  animation: bonhommeIn 0.8s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The shell pattern rotates with the travelled distance; the face stays
+   upright, like a little stabilised core inside a rolling ball. */
+.bonhomme-shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 25% 70%, rgba(255, 255, 255, 0.3) 0 3.2px, transparent 4px),
+    radial-gradient(circle at 74% 27%, rgba(255, 255, 255, 0.2) 0 2.3px, transparent 3.1px),
+    radial-gradient(circle at 66% 76%, rgba(255, 255, 255, 0.13) 0 5px, transparent 6px),
+    conic-gradient(
+      from 0deg,
+      transparent 0deg 22deg,
+      rgba(255, 255, 255, 0.1) 22deg 29deg,
+      transparent 29deg 96deg,
+      rgba(255, 255, 255, 0.08) 96deg 103deg,
+      transparent 103deg 170deg,
+      rgba(255, 255, 255, 0.09) 170deg 177deg,
+      transparent 177deg 260deg,
+      rgba(255, 255, 255, 0.07) 260deg 267deg,
+      transparent 267deg 360deg
+    );
+  transform: rotate(var(--roll));
+  will-change: transform;
+}
+
+[data-theme="dark"] .bonhomme-body {
+  background: radial-gradient(
+    circle at 34% 27%,
+    #74767f 0%,
+    #4b4d56 30%,
+    #2d2e35 58%,
+    #18181d 84%,
+    #0b0b0e 100%
+  );
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 -9px 16px rgba(0, 0, 0, 0.6),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.2),
+    inset -5px -6px 14px rgba(0, 0, 0, 0.5),
+    0 9px 22px -6px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .bonhomme-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62), transparent 72%);
+}
+
+.bonhomme-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 44% 32% at 29% 21%, rgba(255, 255, 255, 0.5), transparent 72%),
+    radial-gradient(ellipse 72% 70% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.22) 100%);
+  pointer-events: none;
+}
+
+.bonhomme-face {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.oeil {
+  position: absolute;
+  top: 29%;
+  width: 13px;
+  height: 13px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #f2f4f7 56%, #d4dae2 100%);
+  box-shadow:
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.oeil-gauche { left: 17%; }
+.oeil-droit { right: 17%; }
+
+.pupille {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #0a0a0d;
+  transform: translate(
+    calc(-50% + var(--look-x) * 1.4px),
+    calc(-50% + var(--look-y) * 1px)
+  );
+  transition: transform 0.18s ease-out;
+}
+
+.pupille::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1.4px;
+  width: 1.7px;
+  height: 1.7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.paupiere {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #202127, #2d2e35);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: bonhommeBlink 5.6s 1.4s ease-in-out infinite;
+}
+
+.bouche {
+  position: absolute;
+  bottom: 21%;
+  left: 50%;
+  width: 12px;
+  height: 6px;
+  border: 1.6px solid rgba(255, 255, 255, 0.88);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  transform: translateX(-50%);
+}
+
+.bonhomme-joue {
+  position: absolute;
+  top: 53%;
+  width: 7px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #ff9aae;
+  filter: blur(1.2px);
+  opacity: 0.3;
+}
+.joue-gauche { left: 6%; }
+.joue-droite { right: 6%; }
+
+.bonhomme-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 140, 150, 0.4), transparent 70%);
+  opacity: 0;
+  transform: translate(-50%, 0) scale(0.4);
+}
+
+.bonhomme.is-bump .bonhomme-puff {
+  animation: bonhommePuff 0.5s ease-out both;
+}
+
+.bonhomme.is-bump .bonhomme-body {
+  animation: bonhommeBump 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bonhommeIn {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.62); }
+  62% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes bonhommeBlink {
+  0%, 91%, 96%, 100% { transform: scaleY(0); }
+  93%, 94% { transform: scaleY(1); }
+}
+
+@keyframes bonhommeBump {
+  0% { transform: scale(1, 1); }
+  28% { transform: scale(1.1, 0.88) translateY(2px); }
+  62% { transform: scale(0.96, 1.04) translateY(-1px); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes bonhommePuff {
+  0% { opacity: 0.55; transform: translate(-50%, 0) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -10px) scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonhomme-body { animation: none; }
+  .paupiere { animation: none; transform: scaleY(0); }
+  .bonhomme.is-bump .bonhomme-body,
+  .bonhomme.is-bump .bonhomme-puff { animation: none; }
 }
 
 .stage-chrome {
