@@ -2,6 +2,10 @@
 
 Le drag & drop en **une ligne de code**. Zéro dépendance, souris + tactile + clavier.
 
+[![npm version](https://img.shields.io/npm/v/dragly?logo=npm&label=npm)](https://www.npmjs.com/package/dragly)
+[![npm downloads](https://img.shields.io/npm/dm/dragly?logo=npm&label=downloads)](https://www.npmjs.com/package/dragly)
+[![license](https://img.shields.io/github/license/fulbert-kfs/dragly)](LICENSE)
+
 ## Installation
 
 ```bash
