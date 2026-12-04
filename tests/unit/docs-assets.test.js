@@ -6,7 +6,7 @@ const docsDir = resolve(process.cwd(), 'docs');
 
 describe('published docs assets', () => {
   it('keeps relative imports inside the docs folder', () => {
-    const files = readdirSync(docsDir).filter((file) => file.endsWith('.js'));
+    const files = readdirSync(docsDir, { recursive: true }).filter((file) => file.endsWith('.js'));
 
     for (const file of files) {
       const source = readFileSync(resolve(docsDir, file), 'utf8');
@@ -24,7 +24,7 @@ describe('published docs assets', () => {
   });
 
   it('ships the bundled library used by the docs', async () => {
-    const library = await import('../../docs/vendor/dragly.esm.js');
+    const library = await import('../../docs/assets/js/vendor/dragly.esm.js');
 
     expect(typeof library.dragify).toBe('function');
     expect(typeof library.dropify).toBe('function');

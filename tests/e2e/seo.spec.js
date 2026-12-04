@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const DOCS_URL = 'https://fulbert-kfs.github.io/dragly/';
 const DEMO_URL = 'https://fulbert-kfs.github.io/dragly/demo.html';
-const IMAGE_URL = 'https://fulbert-kfs.github.io/dragly/og-image.png';
+const IMAGE_URL = 'https://fulbert-kfs.github.io/dragly/assets/img/og-image.png';
 
 test.describe('SEO metadata', () => {
   test('documents canonical, social, icon and structured metadata', async ({ page }) => {
@@ -17,7 +17,7 @@ test.describe('SEO metadata', () => {
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', IMAGE_URL);
     await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', './site.webmanifest');
-    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', './favicon.svg');
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', './assets/icons/favicon.svg');
 
     const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
     const data = JSON.parse(jsonLd);

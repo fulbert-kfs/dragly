@@ -142,3 +142,7 @@ npm run test:all
 - Pour des besoins très spécifiques (virtualisation massive, DnD complexe multi-vues), une lib spécialisée peut rester plus adaptée.
 
 Licence MIT.
+
+---
+
+**Documentation :** [Guide complet et démos interactives](https://fulbert-kfs.github.io/dragly/)
