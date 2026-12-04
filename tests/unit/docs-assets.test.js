@@ -30,4 +30,15 @@ describe('published docs assets', () => {
     expect(typeof library.dropify).toBe('function');
     expect(typeof library.sortify).toBe('function');
   });
+
+  it('inlines page styles and scripts to avoid a critical request chain', () => {
+    for (const file of ['index.html', 'demo.html']) {
+      const html = readFileSync(resolve(docsDir, file), 'utf8');
+
+      expect(html).toContain('<style data-inlined="docs">');
+      expect(html).toContain('<script type="module" data-inlined="docs">');
+      expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
+      expect(html).not.toMatch(/<script[^>]+src="\.\/assets\/js\//);
+    }
+  });
 });

@@ -2095,16 +2095,18 @@ html,
 
 /* ---------- Motion ---------- */
 
-.reveal {
+/* Content stays visible until the reveal script opts in, so a failed or
+   blocked script can never leave the page blank. */
+.reveal-ready .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
   transition-delay: var(--d, 0s);
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
 
 /* The canvas materializes as a surface, not a plain fade */
-.hero-stage.reveal {
+.reveal-ready .hero-stage.reveal {
   transform: translateY(22px) scale(0.985);
   filter: blur(7px);
   transition:
@@ -2114,7 +2116,7 @@ html,
     border-color 0.3s var(--ease),
     box-shadow 0.35s var(--ease);
 }
-.hero-stage.reveal.is-visible {
+.reveal-ready .hero-stage.reveal.is-visible {
   transform: none;
   filter: blur(0);
   will-change: auto;
@@ -2187,8 +2189,8 @@ html,
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-stage.reveal { filter: none; }
+  .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-ready .hero-stage.reveal { filter: none; }
   .stage-sweep,
   .stage-glow,
   .hero-drop.is-filled::after,

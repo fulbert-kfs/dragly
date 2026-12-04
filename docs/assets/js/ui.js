@@ -59,6 +59,9 @@ export function initNav({ getLabels } = {}) {
 }
 
 export function initReveal({ rootMargin = '0px 0px -8% 0px', threshold = 0.08 } = {}) {
+  // Opt into the hidden-until-revealed styles only once this script runs.
+  document.documentElement.classList.add('reveal-ready');
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = $$('.reveal');
 

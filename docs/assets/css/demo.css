@@ -1057,13 +1057,15 @@ html {
 
 /* ---------- Reveal ---------- */
 
-.reveal {
+/* Content stays visible until the reveal script opts in, so a failed or
+   blocked script can never leave the page blank. */
+.reveal-ready .reveal {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 700ms var(--ease), transform 700ms var(--ease);
 }
 
-.reveal.is-visible {
+.reveal-ready .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -1192,7 +1194,7 @@ html {
     animation: none;
   }
 
-  .reveal {
+  .reveal-ready .reveal {
     opacity: 1;
     transform: none;
     transition: none;
