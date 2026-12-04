@@ -10,6 +10,9 @@ const TEXT_FR_EN = {
   "Recettes": "Recipes",
   "Accessibilité": "Accessibility",
   "Démo": "Demo",
+  "Partager cette page": "Share this page",
+  "Lien copié": "Link copied",
+  "Lien partagé": "Link shared",
   "Le drag and drop,": "Drag and drop,",
   "sans la complexité.": "without the complexity.",
   "Trois fonctions, zéro dépendance runtime, et tout ce qu'il faut pour déplacer, déposer et trier. Ce guide couvre l'installation, l'API complète, les recettes et l'accessibilité, de A à Z.":
@@ -376,7 +379,7 @@ const CODE_EN_FR = Object.fromEntries(
   Object.entries(CODE_FR_EN).map(([fr, en]) => [en, fr])
 );
 
-const SKIP = "pre, code, script, style, svg, textarea, #theme-toggle, #nav-burger, #lang-toggle";
+const SKIP = "pre, code, script, style, svg, textarea, #theme-toggle, #nav-burger, #lang-toggle, #share-button";
 const ATTRS = ["aria-label", "placeholder", "title", "alt"];
 
 const normalize = (text) => text.replace(/\s+/g, " ").trim();
@@ -416,7 +419,7 @@ function applyAttributes() {
   const map = lang === "en" ? ATTR_FR_EN : ATTR_EN_FR;
 
   for (const el of document.querySelectorAll(ATTRS.map((name) => `[${name}]`).join(","))) {
-    if (el.closest("#theme-toggle, #nav-burger, #lang-toggle")) continue;
+    if (el.closest("#theme-toggle, #nav-burger, #lang-toggle, #share-button")) continue;
 
     for (const name of ATTRS) {
       const value = el.getAttribute(name);

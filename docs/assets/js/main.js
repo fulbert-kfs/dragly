@@ -1,5 +1,5 @@
 import { dragify, dropify, sortify } from './vendor/dragly.esm.js';
-import { $, $$, byId, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
+import { $, $$, byId, initNav, initReveal, initShare, initTheme, writeClipboard } from './ui.js';
 import { initI18n, t } from './i18n-docs.js';
 
 /* ---------------------------------------------------------
@@ -239,11 +239,13 @@ function initKanban() {
 
 let syncTheme = () => {};
 let syncNav = () => {};
+let syncShare = () => {};
 
 initI18n({
   onChange() {
     syncTheme();
     syncNav();
+    syncShare();
   },
 });
 syncTheme = initTheme({
@@ -254,6 +256,13 @@ syncTheme = initTheme({
 });
 syncNav = initNav({
   getLabels: () => ({ open: t('Ouvrir le menu'), close: t('Fermer le menu') }),
+});
+syncShare = initShare({
+  getLabels: () => ({
+    share: t('Partager cette page'),
+    copied: t('Lien copié'),
+    shared: t('Lien partagé'),
+  }),
 });
 initReveal();
 initCopy();

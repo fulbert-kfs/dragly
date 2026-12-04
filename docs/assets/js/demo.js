@@ -1,5 +1,5 @@
 import { dragify, dropify, sortify } from './vendor/dragly.esm.js';
-import { byId, $$, initNav, initReveal, initTheme, readLang, writeLang, writeClipboard } from './ui.js';
+import { byId, $$, initNav, initReveal, initShare, initTheme, readLang, writeLang, writeClipboard } from './ui.js';
 import { examples } from './demo-examples.js';
 
 const i18n = {
@@ -51,6 +51,7 @@ const i18n = {
     lang_label: 'EN', lang_aria: 'Switch to English',
     nav_open: 'Ouvrir le menu', nav_close: 'Fermer le menu',
     theme_light: 'Passer au thème clair', theme_dark: 'Passer au thème sombre',
+    share: 'Partager cette page', share_shared: 'Lien partagé', share_copied: 'Lien copié',
     meta_title: 'Démo interactive · Documentation Dragly',
     meta_description: 'Démo interactive de Dragly au sein de la documentation : déplacement, dropzone, tri, kanban, avec le code HTML, CSS et JS de chaque exemple.',
     meta_og_title: 'Démo interactive · Dragly',
@@ -106,6 +107,7 @@ const i18n = {
     lang_label: 'FR', lang_aria: 'Passer en français',
     nav_open: 'Open menu', nav_close: 'Close menu',
     theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
+    share: 'Share this page', share_shared: 'Link shared', share_copied: 'Link copied',
     meta_title: 'Interactive demo · Dragly documentation',
     meta_description: 'Interactive Dragly demo inside the documentation: dragging, dropzone, sorting, kanban, with the HTML, CSS and JS code for each example.',
     meta_og_title: 'Interactive demo · Dragly',
@@ -117,6 +119,7 @@ const i18n = {
 
 let lang = 'fr';
 let syncThemeLabel = () => {};
+let syncShareLabel = () => {};
 const t = (key) => i18n[lang][key] ?? key;
 
 /* ---------------------------------------------------------
@@ -178,6 +181,7 @@ function applyI18n() {
   });
 
   syncThemeLabel();
+  syncShareLabel();
 }
 
 function initLang() {
@@ -376,6 +380,13 @@ function initSortables() {
 
 syncThemeLabel = initTheme({
   getLabels: () => ({ toLight: t('theme_light'), toDark: t('theme_dark') }),
+});
+syncShareLabel = initShare({
+  getLabels: () => ({
+    share: t('share'),
+    copied: t('share_copied'),
+    shared: t('share_shared'),
+  }),
 });
 renderCodePanels();
 initCodeUI();

@@ -54,6 +54,18 @@ html {
   margin-inline: auto;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Navigation ---------- */
 
 .nav {
@@ -162,6 +174,23 @@ html {
 .icon-btn:active,
 .lang-btn:active {
   transform: scale(0.96);
+}
+
+.icon-btn.is-copied {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.share-btn .icon-check {
+  display: none;
+}
+
+.share-btn.is-copied .icon-share {
+  display: none;
+}
+
+.share-btn.is-copied .icon-check {
+  display: block;
 }
 
 .lang-btn {
@@ -1042,6 +1071,9 @@ html {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+  .nav-github {
+    display: none;
+  }
   .nav-links {
     display: none;
   }
@@ -1094,6 +1126,10 @@ html {
 @media (max-width: 620px) {
   .wrap {
     width: calc(100% - 32px);
+  }
+
+  .nav-actions {
+    gap: 5px;
   }
 
   .hero {

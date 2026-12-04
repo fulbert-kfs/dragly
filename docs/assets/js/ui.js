@@ -98,6 +98,65 @@ export async function writeClipboard(text) {
   }
 }
 
+const SHARE_LABELS = {
+  share: 'Partager cette page',
+  copied: 'Lien copié',
+  shared: 'Lien partagé',
+};
+
+/* Share the current page through the Web Share API, or copy its canonical
+   link when the browser has no native share sheet. */
+export function initShare({ getLabels } = {}) {
+  const button = byId('share-button');
+  if (!button) return () => {};
+
+  const status = byId('share-status');
+  const labels = () => ({ ...SHARE_LABELS, ...(getLabels?.() ?? {}) });
+  let timer;
+
+  const restore = () => {
+    button.classList.remove('is-copied');
+    button.setAttribute('aria-label', labels().share);
+    if (status) status.textContent = '';
+  };
+
+  const confirm = (message) => {
+    button.classList.add('is-copied');
+    button.setAttribute('aria-label', message);
+    if (status) status.textContent = message;
+    clearTimeout(timer);
+    timer = setTimeout(restore, 1800);
+  };
+
+  const currentUrl = () =>
+    document.querySelector('link[rel="canonical"]')?.href || location.href;
+
+  button.setAttribute('aria-label', labels().share);
+
+  button.addEventListener('click', async () => {
+    const url = currentUrl();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        confirm(labels().shared);
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+
+    if (await writeClipboard(url)) confirm(labels().copied);
+  });
+
+  // Called after a language change so the label follows the page.
+  return () => {
+    if (!button.classList.contains('is-copied')) {
+      button.setAttribute('aria-label', labels().share);
+    }
+  };
+}
+
 const LANG_KEY = 'dragly-lang';
 const LEGACY_LANG_KEY = 'dragly-demo-lang';
 

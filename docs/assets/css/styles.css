@@ -20,7 +20,7 @@
   --border-strong: rgba(0, 0, 0, 0.16);
   --text: #1d1d1f;
   --text-2: #424245;
-  --muted: #86868b;
+  --muted: #6e6e73;
   --accent: #1d9d4f;
   --accent-strong: #14803f;
   --accent-soft: rgba(29, 157, 79, 0.1);
@@ -103,6 +103,18 @@ code, pre, kbd { font-family: var(--font-mono); }
 .wrap {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .section {
@@ -327,6 +339,10 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .icon-btn:hover { background: var(--surface-2); color: var(--text); }
 .icon-btn:active { transform: scale(0.94); }
+.icon-btn.is-copied { background: var(--accent-soft); color: var(--accent); }
+.share-btn .icon-check { display: none; }
+.share-btn.is-copied .icon-share { display: none; }
+.share-btn.is-copied .icon-check { display: block; }
 
 .lang-btn {
   display: inline-grid;
@@ -2122,6 +2138,8 @@ html,
 @media (max-width: 760px) {
   .wrap, .nav-inner { width: calc(100% - 32px); }
   body { font-size: 16px; }
+  .nav-actions { gap: 6px; }
+  .nav-github { display: none; }
 
   .nav-links {
     position: fixed;
