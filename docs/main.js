@@ -1,4 +1,4 @@
-import { dragify, dropify, sortify } from '../src/index.js';
+import { dragify, dropify, sortify } from './vendor/dragly.esm.js';
 import { $, $$, byId, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
 import { initI18n, t } from './i18n-docs.js';
 

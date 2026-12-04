@@ -22,7 +22,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "esbuild src/index.js --bundle --format=esm --minify --outfile=dist/dragly.esm.js && esbuild src/index.js --bundle --format=cjs --minify --outfile=dist/dragly.cjs && esbuild src/index.js --bundle --format=iife --global-name=dragly --minify --outfile=dist/dragly.min.js && cp src/index.d.ts dist/index.d.ts && cp src/dragly.css dist/dragly.css",
-    "build:demo": "vite build",
+    "build:docs-vendor": "esbuild src/index.js --bundle --format=esm --minify --banner:js=\"/* Generated from src/index.js by npm run build:docs-vendor. Do not edit. */\" --outfile=docs/vendor/dragly.esm.js",
+    "build:demo": "npm run build:docs-vendor && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
