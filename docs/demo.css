@@ -314,7 +314,6 @@ html {
   filter: blur(70px) saturate(120%);
   opacity: 0.34;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), transparent 74%);
-  animation: ambientDrift 18s ease-in-out infinite alternate;
 }
 
 .hero-ambient span:nth-child(2) {
@@ -323,8 +322,6 @@ html {
   width: 54%;
   height: 220px;
   opacity: 0.24;
-  animation-duration: 23s;
-  animation-delay: -6s;
 }
 
 .hero-ambient span:nth-child(3) {
@@ -333,22 +330,6 @@ html {
   width: 46%;
   height: 200px;
   opacity: 0.2;
-  animation-duration: 29s;
-  animation-delay: -12s;
-}
-
-@keyframes ambientDrift {
-  0% {
-    transform: translate3d(-4%, 0, 0) scaleY(0.94);
-  }
-
-  50% {
-    transform: translate3d(2%, 18px, 0) scaleY(1.06);
-  }
-
-  100% {
-    transform: translate3d(6%, -10px, 0) scaleY(1);
-  }
 }
 
 .hero-inner {
@@ -1171,7 +1152,6 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .hero-ambient span,
   .btn-primary:hover {
     animation: none;
   }
