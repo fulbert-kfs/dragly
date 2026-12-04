@@ -306,6 +306,8 @@ code, pre, kbd, .mono { font-family: var(--font-mono); }
 }
 .nav-links a:hover { color: var(--text); }
 
+.nav-demo-mobile { display: none; }
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -2168,6 +2170,7 @@ html,
   .nav-links.is-open { transform: none; opacity: 1; pointer-events: auto; }
   .nav-links a { padding: 11px 4px; }
   .nav-demo { display: none; }
+  .nav-demo-mobile { display: block; }
   .burger { display: grid; }
 
   .section { padding-block: 56px; }

@@ -50,6 +50,7 @@ const i18n = {
     copy: 'npm i dragly', copied: 'Copié ✓',
     copy_code: 'Copier', copied_code: 'Copié ✓',
     lang_label: 'EN', lang_aria: 'Switch to English',
+    nav_open: 'Ouvrir le menu', nav_close: 'Fermer le menu',
   },
   en: {
     skip: 'Skip to demos',
@@ -96,6 +97,7 @@ const i18n = {
     copy: 'npm i dragly', copied: 'Copied ✓',
     copy_code: 'Copy', copied_code: 'Copied ✓',
     lang_label: 'FR', lang_aria: 'Passer en français',
+    nav_open: 'Open menu', nav_close: 'Close menu',
   },
 };
 
@@ -150,6 +152,12 @@ function applyI18n() {
     toggle.setAttribute('aria-label', t('lang_aria'));
   }
 
+  const burger = byId('nav-burger');
+  if (burger) {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
+  }
+
   const install = byId('copy-install');
   if (install && install.dataset.copied !== 'true') {
     const label = install.querySelector('code');
@@ -162,9 +170,38 @@ function applyI18n() {
 }
 
 function initLang() {
+  try {
+    const saved = localStorage.getItem('dragly-demo-lang');
+    if (saved === 'fr' || saved === 'en') lang = saved;
+  } catch { /* noop */ }
+
   byId('lang-toggle')?.addEventListener('click', () => {
     lang = lang === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem('dragly-demo-lang', lang); } catch { /* noop */ }
     applyI18n();
+  });
+}
+
+/* ---------------------------------------------------------
+   Navigation: burger menu on small viewports.
+   --------------------------------------------------------- */
+function initNav() {
+  const burger = byId('nav-burger');
+  const links = byId('nav-links');
+  if (!burger || !links) return;
+
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
+  });
+
+  $$('#nav-links a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', t('nav_open'));
+    });
   });
 }
 
@@ -396,6 +433,7 @@ renderCodePanels();
 initCodeUI();
 initCopy();
 initLang();
+initNav();
 initDraggables();
 initDropzone();
 initSortables();

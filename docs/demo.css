@@ -127,6 +127,10 @@ html {
   font-weight: 500;
 }
 
+.nav-docs-mobile {
+  display: none;
+}
+
 .nav-actions {
   margin-left: auto;
   display: flex;
@@ -1067,6 +1071,10 @@ html {
 
   .nav-docs {
     display: none;
+  }
+
+  .nav-docs-mobile {
+    display: block;
   }
 
   .nav-links.is-open {
