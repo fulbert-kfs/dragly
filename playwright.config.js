@@ -8,7 +8,7 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: 'npx vite --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npm run dev',
     url: 'http://127.0.0.1:4173/docs/demo.html',
     reuseExistingServer: !process.env.CI,
   },
