@@ -164,8 +164,9 @@ function initStageAmbience() {
 }
 
 /* ---------------------------------------------------------
-   Hero mascot: a little 3D ball that rolls along the canvas
-   edge. Desktop (fine pointer) only and off for reduced motion.
+   Hero mascot: fixed outside the canvas, top-right corner.
+   Only the eyes follow the pointer. Desktop (fine pointer)
+   only, hidden on touch devices.
    --------------------------------------------------------- */
 function initHeroBuddy() {
   const buddy = document.querySelector('.bonhomme');
@@ -177,102 +178,9 @@ function initHeroBuddy() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = window.matchMedia('(any-pointer: coarse)');
 
-  const RADIUS = 27;
-  const SPEED = 104;
-  const RAD_TO_DEG = 180 / Math.PI;
-
-  let frame = 0;
-  let last = 0;
-  let x = 0;
-  let direction = 1;
-  let roll = 0;
-  let lean = 0;
-  let lookX = 0;
-  let lookY = 0;
-  let aimX = 0;
-  let aimY = 0;
-  let pointerLooking = false;
-  let pauseUntil = 0;
-  let bumpTimer = 0;
-  let inView = true;
-
-  const halfRange = () => Math.max(60, stage.clientWidth / 2 - 80);
-
-  const paint = () => {
-    buddy.style.setProperty('--bx', `${(x * halfRange()).toFixed(1)}px`);
-    buddy.style.setProperty('--roll', `${roll.toFixed(2)}deg`);
-    buddy.style.setProperty('--lean', `${lean.toFixed(2)}deg`);
-    buddy.style.setProperty('--look-x', lookX.toFixed(3));
-    buddy.style.setProperty('--look-y', lookY.toFixed(3));
-  };
-
-  const bump = (now) => {
-    buddy.classList.remove('is-bump');
-    void buddy.offsetWidth;
-    buddy.classList.add('is-bump');
-    window.clearTimeout(bumpTimer);
-    bumpTimer = window.setTimeout(() => buddy.classList.remove('is-bump'), 460);
-    pauseUntil = now + 420;
-  };
-
-  const tick = (now) => {
-    frame = requestAnimationFrame(tick);
-    if (!last) last = now;
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-
-    if (!desktop.matches || reduced.matches || document.hidden || !inView) return;
-
-    if (now > pauseUntil) {
-      const step = direction * SPEED * dt;
-      x += step / halfRange();
-      roll = (roll + (step / RADIUS) * RAD_TO_DEG) % 360;
-
-      if (x >= 1) {
-        x = 1;
-        direction = -1;
-        bump(now);
-      } else if (x <= -1) {
-        x = -1;
-        direction = 1;
-        bump(now);
-      }
-    }
-
-    if (!pointerLooking) {
-      aimX = direction * 0.72;
-      aimY = 0.08;
-    }
-
-    const ease = Math.min(1, dt * 9);
-    lookX += (aimX - lookX) * ease;
-    lookY += (aimY - lookY) * ease;
-    lean += (direction * 3.4 - lean) * Math.min(1, dt * 6);
-    paint();
-  };
-
-  const stop = () => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    last = 0;
-    x = 0;
-    direction = 1;
-    roll = 0;
-    lean = 0;
-    lookX = 0;
-    lookY = 0;
-    aimX = 0;
-    aimY = 0;
-    pointerLooking = false;
-    pauseUntil = 0;
-    buddy.classList.remove('is-bump');
-    paint();
-  };
-
-  const start = () => {
-    if (frame) return;
-    last = 0;
-    frame = requestAnimationFrame(tick);
+  const setLook = (x, y) => {
+    buddy.style.setProperty('--look-x', x.toFixed(3));
+    buddy.style.setProperty('--look-y', y.toFixed(3));
   };
 
   const ua = navigator.userAgent || '';
@@ -287,37 +195,27 @@ function initHeroBuddy() {
     const eligible =
       desktop.matches && !coarse.matches && navigator.maxTouchPoints === 0 && !tabletLike;
     document.documentElement.classList.toggle('has-hero-buddy', eligible);
-    if (eligible && !reduced.matches) start();
-    else stop();
+    if (!eligible || reduced.matches) setLook(0, 0);
   };
 
   hero.addEventListener('pointermove', (event) => {
     if (!desktop.matches || reduced.matches) return;
-    const rect = stage.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2 + x * halfRange();
-    const centerY = rect.top - 52 + RADIUS;
-    pointerLooking = true;
-    aimX = Math.max(-1, Math.min(1, (event.clientX - centerX) / 190));
-    aimY = Math.max(-1, Math.min(1, (event.clientY - centerY) / 140));
+    const rect = buddy.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    setLook(
+      Math.max(-1, Math.min(1, (event.clientX - centerX) / 190)),
+      Math.max(-1, Math.min(1, (event.clientY - centerY) / 140))
+    );
   }, { passive: true });
 
-  hero.addEventListener('pointerleave', () => {
-    pointerLooking = false;
-  });
+  hero.addEventListener('pointerleave', () => setLook(0, 0));
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      inView = entries[0]?.isIntersecting ?? true;
-      if (inView) last = 0;
-    }).observe(stage);
-  }
-
-  window.addEventListener('resize', paint, { passive: true });
   desktop.addEventListener('change', sync);
   coarse.addEventListener('change', sync);
   reduced.addEventListener('change', sync);
 
-  paint();
+  setLook(0, 0);
   sync();
 }
 

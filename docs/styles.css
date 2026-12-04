@@ -880,21 +880,19 @@ p:last-child { margin-bottom: 0; }
 .hero-stage-wrap { position: relative; }
 
 .bonhomme {
-  --bx: 0px;
   --bob: 0px;
-  --lean: 0deg;
   --roll: 0deg;
   --look-x: 0;
   --look-y: 0;
   position: absolute;
   top: -52px;
-  left: 50%;
+  right: 9px;
   z-index: 10;
   display: none;
   width: 54px;
   height: 54px;
   pointer-events: none;
-  transform: translate3d(calc(-50% + var(--bx)), var(--bob), 0) rotate(var(--lean));
+  transform: translate3d(0, var(--bob), 0);
   transform-origin: 50% 100%;
   will-change: transform;
 }
