@@ -1,5 +1,5 @@
 import { dragify, dropify, sortify } from '../src/index.js';
-import { byId, $$, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
+import { byId, $$, initNav, initReveal, initTheme, readLang, writeLang, writeClipboard } from './ui.js';
 import { examples } from './demo-examples.js';
 
 const i18n = {
@@ -51,6 +51,8 @@ const i18n = {
     lang_label: 'EN', lang_aria: 'Switch to English',
     nav_open: 'Ouvrir le menu', nav_close: 'Fermer le menu',
     theme_light: 'Passer au thème clair', theme_dark: 'Passer au thème sombre',
+    meta_title: 'Démo interactive · Documentation Dragly',
+    meta_description: 'Démo interactive de Dragly au sein de la documentation : déplacement, dropzone, tri, kanban, avec le code HTML, CSS et JS de chaque exemple.',
   },
   en: {
     skip: 'Skip to demos',
@@ -100,6 +102,8 @@ const i18n = {
     lang_label: 'FR', lang_aria: 'Passer en français',
     nav_open: 'Open menu', nav_close: 'Close menu',
     theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
+    meta_title: 'Interactive demo · Dragly documentation',
+    meta_description: 'Interactive Dragly demo inside the documentation: dragging, dropzone, sorting, kanban, with the HTML, CSS and JS code for each example.',
   },
 };
 
@@ -112,6 +116,10 @@ const t = (key) => i18n[lang][key] ?? key;
    --------------------------------------------------------- */
 function applyI18n() {
   document.documentElement.lang = lang;
+  document.title = t('meta_title');
+
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute('content', t('meta_description'));
 
   $$('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
@@ -153,14 +161,11 @@ function applyI18n() {
 }
 
 function initLang() {
-  try {
-    const saved = localStorage.getItem('dragly-demo-lang');
-    if (saved === 'fr' || saved === 'en') lang = saved;
-  } catch { /* noop */ }
+  lang = readLang();
 
   byId('lang-toggle')?.addEventListener('click', () => {
     lang = lang === 'fr' ? 'en' : 'fr';
-    try { localStorage.setItem('dragly-demo-lang', lang); } catch { /* noop */ }
+    writeLang(lang);
     applyI18n();
   });
 }

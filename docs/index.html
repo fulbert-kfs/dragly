@@ -76,6 +76,7 @@
             <path d="M20.4 13.5A8.5 8.5 0 1 1 10.5 3.6a6.8 6.8 0 0 0 9.9 9.9Z" />
           </svg>
         </button>
+        <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
         <a class="btn btn-secondary btn-sm nav-demo" href="./demo.html">Démo</a>
         <button class="icon-btn burger" id="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
           aria-controls="nav-links">
@@ -1223,7 +1224,7 @@ list.opts.onEnd = ({ order }) <span class="tok-k">=&gt;</span>
         </details>
         <details>
           <summary>Pourquoi mon élément saute au premier drag ?</summary>
-          <p>Dragly écrit <code>transform</code> sur l'élément. Si ton CSS applique déjà un <code>translate</code>, un
+          <p>Dragly écrit <code>transform</code> sur l'élément. Si ton CSS applique déjà un <code>translate</code>,
             <code>scale</code> ou une animation de transformation sur la même cible, les deux se remplacent. Utilise un
             wrapper pour les transformations permanentes.</p>
         </details>

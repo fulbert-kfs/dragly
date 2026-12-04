@@ -41,7 +41,7 @@ const NAV_LABELS = { open: 'Ouvrir le menu', close: 'Fermer le menu' };
 export function initNav({ getLabels } = {}) {
   const burger = byId('nav-burger');
   const links = byId('nav-links');
-  if (!burger || !links) return;
+  if (!burger || !links) return () => {};
 
   const setOpen = (open) => {
     links.classList.toggle('is-open', open);
@@ -52,6 +52,10 @@ export function initNav({ getLabels } = {}) {
 
   burger.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
   $$('a', links).forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+  const sync = () => setOpen(links.classList.contains('is-open'));
+  sync();
+  return sync;
 }
 
 export function initReveal({ rootMargin = '0px 0px -8% 0px', threshold = 0.08 } = {}) {
@@ -92,4 +96,19 @@ export async function writeClipboard(text) {
   } catch {
     return false;
   }
+}
+
+const LANG_KEY = 'dragly-lang';
+const LEGACY_LANG_KEY = 'dragly-demo-lang';
+
+export function readLang() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY) ?? localStorage.getItem(LEGACY_LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch { /* noop */ }
+  return 'fr';
+}
+
+export function writeLang(lang) {
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* noop */ }
 }

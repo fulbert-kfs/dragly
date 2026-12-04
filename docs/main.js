@@ -1,5 +1,6 @@
 import { dragify, dropify, sortify } from '../src/index.js';
 import { $, $$, byId, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
+import { initI18n, t } from './i18n-docs.js';
 
 /* ---------------------------------------------------------
    Copy buttons
@@ -14,10 +15,10 @@ async function copyText(text, button) {
     return true;
   }
 
-  button.textContent = 'Copié ✓';
+  button.textContent = t('Copié ✓');
   setTimeout(() => {
     button.classList.remove('is-copied');
-    button.textContent = 'Copier';
+    button.textContent = t('Copier');
   }, 1400);
   return true;
 }
@@ -151,13 +152,13 @@ function initHeroDemo() {
         drop.classList.add('is-filled');
         const label = drop.querySelector('.hero-drop-label');
         const hint = drop.querySelector('small');
-        if (label) label.textContent = 'déposé ✓';
-        if (hint) hint.textContent = 'dropify() a reçu la carte';
+        if (label) label.textContent = t('déposé ✓');
+        if (hint) hint.textContent = t('dropify() a reçu la carte');
         setTimeout(() => instance.resetPosition(true), 420);
         setTimeout(() => {
           drop.classList.remove('is-filled');
           if (label) label.textContent = 'dropify()';
-          if (hint) hint.textContent = 'Dépose la carte ici';
+          if (hint) hint.textContent = t('Dépose la carte ici');
         }, 1900);
       }
     },
@@ -188,8 +189,8 @@ function initDocDropzone() {
     onDrop({ item, zone }) {
       const hint = zone.querySelector('.doc-bin-hint');
       hint?.remove();
-      item.textContent = 'Déposé ✓';
-      item.setAttribute('aria-label', 'Déposé');
+      item.textContent = t('Déposé ✓');
+      item.setAttribute('aria-label', t('Déposé'));
       token.classList.add('is-captured');
     },
     onReject({ zone }) {
@@ -200,8 +201,8 @@ function initDocDropzone() {
 
   reset?.addEventListener('click', () => {
     token.classList.remove('is-captured');
-    token.textContent = 'Dépose-moi';
-    token.setAttribute('aria-label', 'Élément à déposer');
+    token.textContent = t('Dépose-moi');
+    token.setAttribute('aria-label', t('Élément à déposer'));
     tokenDrag.resetPosition();
 
     const source = $('.drop-source');
@@ -209,7 +210,7 @@ function initDocDropzone() {
     if (!bin.querySelector('.doc-bin-hint')) {
       const hint = document.createElement('span');
       hint.className = 'doc-bin-hint';
-      hint.textContent = 'Dépose ici';
+      hint.textContent = t('Dépose ici');
       bin.appendChild(hint);
     }
   });
@@ -236,8 +237,24 @@ function initKanban() {
   sortify(done, { item: 'li', animation: 180, group: 'kanban' });
 }
 
-initTheme();
-initNav();
+let syncTheme = () => {};
+let syncNav = () => {};
+
+initI18n({
+  onChange() {
+    syncTheme();
+    syncNav();
+  },
+});
+syncTheme = initTheme({
+  getLabels: () => ({
+    toLight: t('Passer au thème clair'),
+    toDark: t('Passer au thème sombre'),
+  }),
+});
+syncNav = initNav({
+  getLabels: () => ({ open: t('Ouvrir le menu'), close: t('Fermer le menu') }),
+});
 initReveal();
 initCopy();
 initStageAmbience();
