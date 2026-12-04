@@ -1,18 +1,16 @@
 import { dragify, dropify, sortify } from '../src/index.js';
+import { byId, $$, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
 import { examples } from './demo-examples.js';
-
-const byId = (id) => document.getElementById(id);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const i18n = {
   fr: {
     skip: 'Aller aux démos',
     nav_demos: 'Démos', nav_kanban: 'Kanban', nav_api: 'API', nav_docs: 'Docs',
     nav_docs_cta: 'Documentation',
-    eyebrow: 'Démo interactive · v1.0',
+    eyebrow: 'Documentation · Démo interactive',
     hero_title: 'Le drag and drop,<br><span class="accent-text">sans la complexité.</span>',
     hero_lead: 'Une API en une ligne pour déplacer, déposer et trier. Souris, tactile, clavier, grilles, cross-list, clone, auto-scroll et animations FLIP, sans sacrifier la simplicité.',
-    cta_demo: 'Tester les démos', cta_api: 'Voir l’API',
+    cta_demo: 'Tester les démos', cta_api: 'API complète',
     m1: '0 dépendance runtime', m2: '6,7 KB gzip', m3: 'TypeScript inclus', m4: 'Clavier + tactile',
     metric1v: '1 ligne', metric1l: 'pour démarrer',
     metric2v: '0 dep', metric2l: 'runtime, ESM/CJS/IIFE',
@@ -48,18 +46,20 @@ const i18n = {
     footer: 'Dragly, MIT. Zéro dépendance. Souris, tactile, clavier.',
     recipes: 'Recettes',
     copy: 'npm i dragly', copied: 'Copié ✓',
+    copy_aria: 'Copier la commande npm i dragly',
     copy_code: 'Copier', copied_code: 'Copié ✓',
     lang_label: 'EN', lang_aria: 'Switch to English',
     nav_open: 'Ouvrir le menu', nav_close: 'Fermer le menu',
+    theme_light: 'Passer au thème clair', theme_dark: 'Passer au thème sombre',
   },
   en: {
     skip: 'Skip to demos',
     nav_demos: 'Demos', nav_kanban: 'Kanban', nav_api: 'API', nav_docs: 'Docs',
     nav_docs_cta: 'Documentation',
-    eyebrow: 'Interactive demo · v1.0',
+    eyebrow: 'Documentation · Interactive demo',
     hero_title: 'Drag and drop,<br><span class="accent-text">without the complexity.</span>',
     hero_lead: 'A one-line API to move, drop, and sort. Mouse, touch, keyboard, grids, cross-list, clone, auto-scroll and FLIP animations, without sacrificing simplicity.',
-    cta_demo: 'Try the demos', cta_api: 'View API',
+    cta_demo: 'Try the demos', cta_api: 'Full API',
     m1: '0 runtime deps', m2: '6.7 KB gzip', m3: 'TypeScript included', m4: 'Keyboard + touch',
     metric1v: '1 line', metric1l: 'to get started',
     metric2v: '0 deps', metric2l: 'runtime, ESM/CJS/IIFE',
@@ -95,37 +95,17 @@ const i18n = {
     footer: 'Dragly, MIT. Zero dependency. Mouse, touch, keyboard.',
     recipes: 'Recipes',
     copy: 'npm i dragly', copied: 'Copied ✓',
+    copy_aria: 'Copy the npm i dragly command',
     copy_code: 'Copy', copied_code: 'Copied ✓',
     lang_label: 'FR', lang_aria: 'Passer en français',
     nav_open: 'Open menu', nav_close: 'Close menu',
+    theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
   },
 };
 
 let lang = 'fr';
+let syncThemeLabel = () => {};
 const t = (key) => i18n[lang][key] ?? key;
-
-/* ---------------------------------------------------------
-   Theme: shared with the docs site so both pages stay in sync.
-   --------------------------------------------------------- */
-function initTheme() {
-  const root = document.documentElement;
-  const btn = byId('theme-toggle');
-  const meta = document.querySelector('meta[name="theme-color"]');
-
-  const apply = (theme) => {
-    root.dataset.theme = theme;
-    btn?.setAttribute('aria-label', theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
-  };
-
-  apply(root.dataset.theme || 'light');
-
-  btn?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    apply(next);
-    try { localStorage.setItem('dragly-docs-theme', next); } catch { /* noop */ }
-  });
-}
 
 /* ---------------------------------------------------------
    i18n
@@ -135,11 +115,8 @@ function applyI18n() {
 
   $$('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
-    if (key === 'trash' && el.dataset.dropped === 'true') {
-      el.textContent = t('dropped');
-      return;
-    }
-    el.textContent = t(key);
+    const next = key === 'trash' && el.dataset.dropped === 'true' ? t('dropped') : t(key);
+    if (el.textContent !== next) el.textContent = next;
   });
 
   $$('[data-i18n-html]').forEach((el) => {
@@ -159,14 +136,20 @@ function applyI18n() {
   }
 
   const install = byId('copy-install');
-  if (install && install.dataset.copied !== 'true') {
-    const label = install.querySelector('code');
-    if (label) label.textContent = t('copy');
+  if (install) {
+    install.setAttribute('aria-label', t('copy_aria'));
+    if (install.dataset.copied !== 'true') {
+      const label = install.querySelector('code');
+      if (label) label.textContent = t('copy');
+    }
   }
 
   $$('[data-copy-code]').forEach((btn) => {
-    if (btn.dataset.copied !== 'true') btn.textContent = t('copy_code');
+    const next = t('copy_code');
+    if (btn.dataset.copied !== 'true' && btn.textContent !== next) btn.textContent = next;
   });
+
+  syncThemeLabel();
 }
 
 function initLang() {
@@ -183,29 +166,6 @@ function initLang() {
 }
 
 /* ---------------------------------------------------------
-   Navigation: burger menu on small viewports.
-   --------------------------------------------------------- */
-function initNav() {
-  const burger = byId('nav-burger');
-  const links = byId('nav-links');
-  if (!burger || !links) return;
-
-  burger.addEventListener('click', () => {
-    const open = links.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? t('nav_close') : t('nav_open'));
-  });
-
-  $$('#nav-links a').forEach((a) => {
-    a.addEventListener('click', () => {
-      links.classList.remove('is-open');
-      burger.setAttribute('aria-expanded', 'false');
-      burger.setAttribute('aria-label', t('nav_open'));
-    });
-  });
-}
-
-/* ---------------------------------------------------------
    Install command
    --------------------------------------------------------- */
 function initCopy() {
@@ -215,17 +175,14 @@ function initCopy() {
   const set = (text) => { if (label) label.textContent = text; };
 
   btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('npm i dragly');
-      btn.dataset.copied = 'true';
-      set(t('copied'));
-      setTimeout(() => {
-        delete btn.dataset.copied;
-        set(t('copy'));
-      }, 1400);
-    } catch {
+    if (!(await writeClipboard('npm i dragly'))) return;
+
+    btn.dataset.copied = 'true';
+    set(t('copied'));
+    setTimeout(() => {
+      delete btn.dataset.copied;
       set(t('copy'));
-    }
+    }, 1400);
   });
 }
 
@@ -340,52 +297,16 @@ function initCodeUI() {
     const panel = copy.closest('.code-panel');
     const code = panel.querySelector('.code-body.is-active code');
     if (!code) return;
+    if (!(await writeClipboard(code.textContent))) return;
 
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.dataset.copied = 'true';
-      copy.textContent = t('copied_code');
-      clearTimeout(copy._timer);
-      copy._timer = setTimeout(() => {
-        delete copy.dataset.copied;
-        copy.textContent = t('copy_code');
-      }, 1400);
-    } catch {
+    copy.dataset.copied = 'true';
+    copy.textContent = t('copied_code');
+    clearTimeout(copy._timer);
+    copy._timer = setTimeout(() => {
+      delete copy.dataset.copied;
       copy.textContent = t('copy_code');
-    }
+    }, 1400);
   });
-}
-
-/* ---------------------------------------------------------
-   Reveal on scroll; the hero shows up immediately.
-   --------------------------------------------------------- */
-function initReveal() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const items = $$('.reveal');
-
-  if (reduced || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  const heroItems = items.filter((el) => el.closest('.hero'));
-  const scrollItems = items.filter((el) => !el.closest('.hero'));
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      heroItems.forEach((el) => el.classList.add('is-visible'));
-    });
-  });
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      io.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-
-  scrollItems.forEach((el) => io.observe(el));
 }
 
 /* ---------------------------------------------------------
@@ -428,14 +349,18 @@ function initSortables() {
   sortify('#done', { group: 'kanban', item: 'li', animation: 180 });
 }
 
-initTheme();
+syncThemeLabel = initTheme({
+  getLabels: () => ({ toLight: t('theme_light'), toDark: t('theme_dark') }),
+});
 renderCodePanels();
 initCodeUI();
 initCopy();
 initLang();
-initNav();
+initNav({
+  getLabels: () => ({ open: t('nav_open'), close: t('nav_close') }),
+});
 initDraggables();
 initDropzone();
 initSortables();
 applyI18n();
-initReveal();
+initReveal({ rootMargin: '0px 0px -6% 0px', threshold: 0.06 });

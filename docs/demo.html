@@ -9,14 +9,14 @@
   <meta name="theme-color" content="#f5f5f7" />
   <title>Démo interactive · Documentation Dragly</title>
   <script>
-    (function () {
+    (() => {
       try {
-        var saved = localStorage.getItem('dragly-docs-theme');
-        var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const saved = localStorage.getItem('dragly-docs-theme');
+        const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
+        const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
-      } catch (e) { }
+      } catch { /* noop */ }
     })();
   </script>
   <link rel="stylesheet" href="./demo.css" />
@@ -66,7 +66,7 @@
           </svg>
         </button>
         <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
-        <a class="btn btn-secondary btn-sm nav-docs" href="./index.html">Documentation</a>
+        <a class="btn btn-secondary btn-sm nav-docs" href="./index.html" data-i18n="nav_docs_cta">Documentation</a>
         <button class="icon-btn burger" id="nav-burger" type="button" aria-label="Ouvrir le menu"
           aria-expanded="false" aria-controls="nav-links">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -82,8 +82,8 @@
     <section class="hero" id="top">
       <div class="hero-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span><span>Documentation · Démo
-            interactive</span></p>
+        <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span><span
+            data-i18n="eyebrow">Documentation · Démo interactive</span></p>
         <h1 class="reveal" data-i18n-html="hero_title">Le drag and drop,<br><span class="accent-text">sans la
             complexité.</span></h1>
         <p class="lead reveal" data-i18n="hero_lead">Une API en une ligne pour déplacer, déposer et trier. Souris,
@@ -91,7 +91,7 @@
         </p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="#demos" data-i18n="cta_demo">Tester les démos</a>
-          <a class="btn btn-secondary" href="./index.html#api">API complète</a>
+          <a class="btn btn-secondary" href="./index.html#api" data-i18n="cta_api">API complète</a>
           <button class="copy-pill" id="copy-install" type="button" aria-label="Copier la commande npm i dragly">
             <code>npm i dragly</code>
             <span class="copy-ico" aria-hidden="true">
@@ -301,9 +301,9 @@
         <span data-i18n="footer">Dragly, MIT. Zéro dépendance. Souris, tactile, clavier.</span>
       </div>
       <div class="footer-links">
-        <a href="./index.html">Docs</a>
-        <a href="./index.html#api">API</a>
-        <a href="./index.html#recipes">Recettes</a>
+        <a href="./index.html" data-i18n="nav_docs">Docs</a>
+        <a href="./index.html#api" data-i18n="nav_api">API</a>
+        <a href="./index.html#recipes" data-i18n="recipes">Recettes</a>
         <a href="https://github.com/fulbert-kfs/dragly" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>

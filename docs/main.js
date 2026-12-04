@@ -1,108 +1,25 @@
 import { dragify, dropify, sortify } from '../src/index.js';
-
-const byId = (id) => document.getElementById(id);
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-/* ---------------------------------------------------------
-   Theme: follows the system until the user makes a choice.
-   --------------------------------------------------------- */
-function initTheme() {
-  const root = document.documentElement;
-  const btn = byId('theme-toggle');
-  const meta = document.querySelector('meta[name="theme-color"]');
-
-  const apply = (theme) => {
-    root.dataset.theme = theme;
-    btn?.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre'
-    );
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
-  };
-
-  apply(root.dataset.theme || 'light');
-
-  btn?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    apply(next);
-    try { localStorage.setItem('dragly-docs-theme', next); } catch { /* noop */ }
-  });
-}
-
-/* ---------------------------------------------------------
-   Navigation
-   --------------------------------------------------------- */
-function initNav() {
-  const burger = byId('nav-burger');
-  const links = byId('nav-links');
-
-  burger?.addEventListener('click', () => {
-    const open = links.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-  });
-
-  $$('#nav-links a').forEach((a) => {
-    a.addEventListener('click', () => {
-      links.classList.remove('is-open');
-      burger?.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-
-/* ---------------------------------------------------------
-   Scroll reveal, cancelled for reduced motion.
-   --------------------------------------------------------- */
-function initReveal() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const items = $$('.reveal');
-
-  if (reduced || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  // The hero, including the live canvas, materializes on load as one piece.
-  // Scrolling must not gate the canvas when it sits below the fold.
-  const heroItems = items.filter((el) => el.closest('.hero'));
-  const scrollItems = items.filter((el) => !el.closest('.hero'));
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      heroItems.forEach((el) => el.classList.add('is-visible'));
-    });
-  });
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      io.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-  scrollItems.forEach((el) => io.observe(el));
-}
+import { $, $$, byId, initNav, initReveal, initTheme, writeClipboard } from './ui.js';
 
 /* ---------------------------------------------------------
    Copy buttons
    --------------------------------------------------------- */
-async function copyText(text, button, label = 'Copier') {
-  try {
-    await navigator.clipboard.writeText(text);
-    button.classList.add('is-copied');
-    const hasIcon = !!button.querySelector('.copy-ico');
-    if (!hasIcon) {
-      button.textContent = 'Copié ✓';
-      setTimeout(() => {
-        button.classList.remove('is-copied');
-        button.textContent = label;
-      }, 1400);
-    } else {
-      setTimeout(() => button.classList.remove('is-copied'), 1400);
-    }
-  } catch { /* clipboard unavailable */ }
+async function copyText(text, button) {
+  if (!(await writeClipboard(text))) return false;
+
+  button.classList.add('is-copied');
+
+  if (button.querySelector('.copy-ico')) {
+    setTimeout(() => button.classList.remove('is-copied'), 1400);
+    return true;
+  }
+
+  button.textContent = 'Copié ✓';
+  setTimeout(() => {
+    button.classList.remove('is-copied');
+    button.textContent = 'Copier';
+  }, 1400);
+  return true;
 }
 
 function initCopy() {
@@ -114,22 +31,19 @@ function initCopy() {
   });
 
   $$('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const isPill = btn.classList.contains('copy-pill');
+    btn.addEventListener('click', async () => {
       const ico = btn.querySelector('.copy-ico');
       const original = ico?.innerHTML;
-      copyText(btn.dataset.copy, btn, isPill ? 'Copier' : undefined);
-      if (isPill && ico) {
-        ico.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-        setTimeout(() => { if (original) ico.innerHTML = original; }, 1400);
-      }
+
+      if (!(await copyText(btn.dataset.copy, btn))) return;
+      if (!ico || !btn.classList.contains('copy-pill')) return;
+
+      ico.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+      setTimeout(() => { if (original) ico.innerHTML = original; }, 1400);
     });
   });
 }
 
-/* ---------------------------------------------------------
-   Demos
-   --------------------------------------------------------- */
 /* ---------------------------------------------------------
    Hero canvas: pointer light, direct 1:1, no idle loop.
    --------------------------------------------------------- */
@@ -189,17 +103,19 @@ function initHeroBuddy() {
     (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ||
     (/Android/i.test(ua) && !/Mobile/i.test(ua));
 
+  let eligible = false;
+
   const sync = () => {
     // Touch devices are treated as mobile/tablet even when their width or
     // pointer media query looks desktop-like (iPad with a trackpad).
-    const eligible =
+    eligible =
       desktop.matches && !coarse.matches && navigator.maxTouchPoints === 0 && !tabletLike;
     document.documentElement.classList.toggle('has-hero-buddy', eligible);
     if (!eligible || reduced.matches) setLook(0, 0);
   };
 
   hero.addEventListener('pointermove', (event) => {
-    if (!desktop.matches || reduced.matches) return;
+    if (!eligible || reduced.matches) return;
     const rect = buddy.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -264,7 +180,7 @@ function initDocDropzone() {
   const reset = byId('doc-reset');
   if (!token || !bin) return;
 
-  dragify(token, { revert: true, threshold: 2 });
+  const tokenDrag = dragify(token, { revert: true, threshold: 2 });
 
   dropify(bin, {
     accept: '.doc-token',
@@ -286,8 +202,7 @@ function initDocDropzone() {
     token.classList.remove('is-captured');
     token.textContent = 'Dépose-moi';
     token.setAttribute('aria-label', 'Élément à déposer');
-    token.style.transform = '';
-    if (typeof token.resetPosition === 'function') token.resetPosition();
+    tokenDrag.resetPosition();
 
     const source = $('.drop-source');
     if (source && !source.contains(token)) source.appendChild(token);
@@ -321,20 +236,6 @@ function initKanban() {
   sortify(done, { item: 'li', animation: 180, group: 'kanban' });
 }
 
-function initSmoothAnchors() {
-  $$('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (!id || id === '#') return;
-      const el = document.querySelector(id);
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', id);
-    });
-  });
-}
-
 initTheme();
 initNav();
 initReveal();
@@ -346,4 +247,3 @@ initQuickList();
 initDocDropzone();
 initGrid();
 initKanban();
-initSmoothAnchors();
