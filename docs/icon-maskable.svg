@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dragly">
+  <defs>
+    <linearGradient id="tile" x1="80" y1="32" x2="432" y2="496" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6cf5a4" />
+      <stop offset="0.52" stop-color="#34d17a" />
+      <stop offset="1" stop-color="#17a957" />
+    </linearGradient>
+    <linearGradient id="dot" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1d12" />
+      <stop offset="1" stop-color="#04150a" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#tile)" />
+  <circle cx="176" cy="176" r="45" fill="url(#dot)" />
+  <circle cx="336" cy="176" r="45" fill="url(#dot)" />
+  <circle cx="176" cy="336" r="45" fill="url(#dot)" />
+  <circle cx="336" cy="336" r="45" fill="url(#dot)" />
+</svg>

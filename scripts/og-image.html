@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Dragly · image de partage</title>
+<style>
+  :root {
+    --bg: #060807;
+    --ink: #f4f7f4;
+    --muted: #b8c4bb;
+    --dim: #7e8b83;
+    --accent: #34d17a;
+    --line: rgba(255, 255, 255, 0.1);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { position: relative; isolation: isolate; }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(90deg, #000 0%, #000 52%, transparent 88%);
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .glow.one {
+    width: 660px;
+    height: 560px;
+    right: -170px;
+    top: -240px;
+    background: radial-gradient(circle, rgba(52, 209, 122, 0.55), transparent 70%);
+    opacity: 0.55;
+  }
+  .glow.two {
+    width: 520px;
+    height: 420px;
+    left: -220px;
+    bottom: -260px;
+    background: radial-gradient(circle, rgba(10, 132, 255, 0.32), transparent 70%);
+    opacity: 0.35;
+  }
+  main {
+    position: absolute;
+    left: 88px;
+    top: 72px;
+    width: 690px;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .mark {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #6cf5a4 0%, #34d17a 52%, #17a957 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 16px 42px rgba(52, 209, 122, 0.24);
+    display: grid;
+    grid-template-columns: repeat(2, 8px);
+    grid-template-rows: repeat(2, 8px);
+    place-content: center;
+    gap: 8px;
+  }
+  .mark i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #07140c;
+  }
+  .word {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  h1 {
+    margin: 52px 0 0;
+    font-size: 68px;
+    line-height: 1.01;
+    letter-spacing: -0.052em;
+    font-weight: 700;
+  }
+  h1 .accent { color: var(--accent); }
+  .lead {
+    margin: 28px 0 0;
+    max-width: 640px;
+    font-size: 25px;
+    line-height: 1.34;
+    letter-spacing: -0.014em;
+    color: var(--muted);
+  }
+  .chips { display: flex; gap: 12px; margin-top: 34px; }
+  .chip {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #d8e3da;
+    font-size: 17px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .chip.code {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--accent);
+    border-color: rgba(52, 209, 122, 0.32);
+    background: rgba(52, 209, 122, 0.08);
+  }
+  .visual {
+    position: absolute;
+    right: 58px;
+    top: 76px;
+    width: 340px;
+    height: 474px;
+  }
+  .card {
+    position: absolute;
+    width: 258px;
+    height: 158px;
+    border-radius: 22px;
+    background: linear-gradient(158deg, #141d17 0%, #0a100c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.48);
+  }
+  .card.ghost {
+    left: 66px;
+    top: 30px;
+    transform: rotate(-2deg);
+    opacity: 0.32;
+  }
+  .card.live {
+    left: 20px;
+    top: 12px;
+    transform: rotate(-7deg);
+  }
+  .handle {
+    display: grid;
+    grid-template-columns: repeat(2, 7px);
+    grid-template-rows: repeat(2, 7px);
+    gap: 7px;
+    padding: 20px 0 0 20px;
+  }
+  .handle i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.9;
+  }
+  .lines { padding: 18px 20px 0; }
+  .lines span {
+    display: block;
+    height: 10px;
+    margin-bottom: 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .lines span:nth-child(2) { width: 72%; }
+  .lines span:nth-child(3) { width: 46%; background: rgba(52, 209, 122, 0.38); }
+  .drop {
+    position: absolute;
+    left: 0;
+    top: 258px;
+    width: 306px;
+    height: 184px;
+    border-radius: 28px;
+    border: 1.5px dashed rgba(52, 209, 122, 0.72);
+    background: rgba(52, 209, 122, 0.065);
+    box-shadow:
+      inset 0 0 70px rgba(52, 209, 122, 0.1),
+      0 24px 60px rgba(0, 0, 0, 0.28);
+    display: grid;
+    place-items: center;
+  }
+  .drop::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(52, 209, 122, 0.16);
+  }
+  .drop-copy { position: relative; text-align: center; }
+  .drop-copy strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .drop-copy small {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: rgba(184, 196, 187, 0.72);
+  }
+  .trail {
+    position: absolute;
+    left: 150px;
+    top: 188px;
+    width: 2px;
+    height: 58px;
+    border-radius: 999px;
+    background: linear-gradient(rgba(52, 209, 122, 0.6), transparent);
+  }
+  footer {
+    position: absolute;
+    left: 90px;
+    right: 76px;
+    bottom: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 17px;
+    letter-spacing: 0.005em;
+    color: var(--dim);
+  }
+  footer b { color: #a9b6ad; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+
+  <main>
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="word">dragly</span>
+    </div>
+
+    <h1>Le drag and drop,<br /><span class="accent">sans la complexité.</span></h1>
+    <p class="lead">Trois fonctions. Zéro dépendance runtime. Tactile, clavier et accessible.</p>
+    <div class="chips">
+      <span class="chip code">npm i dragly</span>
+      <span class="chip">6,7 KB gzip</span>
+      <span class="chip">MIT</span>
+    </div>
+  </main>
+
+  <div class="visual" aria-hidden="true">
+    <div class="card ghost"></div>
+    <div class="card live">
+      <div class="handle"><i></i><i></i><i></i><i></i></div>
+      <div class="lines"><span></span><span></span><span></span></div>
+    </div>
+    <div class="trail"></div>
+    <div class="drop">
+      <div class="drop-copy">
+        <strong>Déposer ici</strong>
+        <small>dropify()</small>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>github.com/fulbert-kfs/dragly</b></span>
+    <span><b>npmjs.com/package/dragly</b></span>
+  </footer>
+</body>
+</html>

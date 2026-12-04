@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <title>Page introuvable · Dragly</title>
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .not-found-inner { max-width: 560px; }
+    .not-found-code {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(72px, 16vw, 148px);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      color: var(--accent);
+    }
+    .not-found h1 { margin: 18px 0 0; font-size: clamp(28px, 5vw, 42px); letter-spacing: -0.03em; }
+    .not-found p { margin: 16px auto 0; max-width: 44ch; color: var(--muted); }
+    .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+  </style>
+</head>
+
+<body>
+  <main class="not-found">
+    <div class="not-found-inner">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1>Cette page n'existe pas.</h1>
+      <p>Le lien est peut-être ancien, ou l'adresse contient une faute de frappe.</p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="./">Retour à la documentation</a>
+        <a class="btn btn-secondary" href="./demo.html">Ouvrir la démo</a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

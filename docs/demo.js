@@ -53,6 +53,10 @@ const i18n = {
     theme_light: 'Passer au thème clair', theme_dark: 'Passer au thème sombre',
     meta_title: 'Démo interactive · Documentation Dragly',
     meta_description: 'Démo interactive de Dragly au sein de la documentation : déplacement, dropzone, tri, kanban, avec le code HTML, CSS et JS de chaque exemple.',
+    meta_og_title: 'Démo interactive · Dragly',
+    meta_og_description: 'Déplacez, déposez et triez en direct. Démos souris, tactile et clavier avec le code de chaque exemple.',
+    meta_image_alt: 'Dragly : le drag and drop sans la complexité. Trois fonctions, zéro dépendance runtime.',
+    meta_locale: 'fr_FR', meta_alternate_locale: 'en_US',
   },
   en: {
     skip: 'Skip to demos',
@@ -104,6 +108,10 @@ const i18n = {
     theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
     meta_title: 'Interactive demo · Dragly documentation',
     meta_description: 'Interactive Dragly demo inside the documentation: dragging, dropzone, sorting, kanban, with the HTML, CSS and JS code for each example.',
+    meta_og_title: 'Interactive demo · Dragly',
+    meta_og_description: 'Drag, drop and sort live. Mouse, touch and keyboard demos with the code for each example.',
+    meta_image_alt: 'Dragly: drag and drop without the complexity. Three functions, zero runtime dependency.',
+    meta_locale: 'en_US', meta_alternate_locale: 'fr_FR',
   },
 };
 
@@ -118,8 +126,20 @@ function applyI18n() {
   document.documentElement.lang = lang;
   document.title = t('meta_title');
 
-  const description = document.querySelector('meta[name="description"]');
-  if (description) description.setAttribute('content', t('meta_description'));
+  const setMeta = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute('content', value);
+  };
+
+  setMeta('meta[name="description"]', t('meta_description'));
+  setMeta('meta[property="og:title"]', t('meta_og_title'));
+  setMeta('meta[property="og:description"]', t('meta_og_description'));
+  setMeta('meta[property="og:locale"]', t('meta_locale'));
+  setMeta('meta[property="og:locale:alternate"]', t('meta_alternate_locale'));
+  setMeta('meta[property="og:image:alt"]', t('meta_image_alt'));
+  setMeta('meta[name="twitter:title"]', t('meta_og_title'));
+  setMeta('meta[name="twitter:description"]', t('meta_og_description'));
+  setMeta('meta[name="twitter:image:alt"]', t('meta_image_alt'));
 
   $$('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;

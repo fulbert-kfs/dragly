@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fulbert-kfs.github.io/dragly/sitemap.xml

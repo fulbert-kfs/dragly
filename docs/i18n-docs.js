@@ -348,6 +348,10 @@ const META = {
       "Documentation complète de Dragly : installer, déplacer, déposer, trier, gérer le clavier, l'accessibilité, le tactile et le cross-list. De A à Z.",
     ogTitle: "Dragly, documentation",
     ogDescription: "Le drag and drop en trois fonctions. Guide complet, recettes et référence API.",
+    imageAlt:
+      "Dragly : le drag and drop sans la complexité. Trois fonctions, zéro dépendance runtime.",
+    locale: "fr_FR",
+    alternateLocale: "en_US",
   },
   en: {
     title: "Dragly documentation",
@@ -355,6 +359,10 @@ const META = {
       "Complete Dragly documentation: install, move, drop, sort, handle the keyboard, accessibility, touch and cross-list. From A to Z.",
     ogTitle: "Dragly documentation",
     ogDescription: "Drag and drop in three functions. Complete guide, recipes and API reference.",
+    imageAlt:
+      "Dragly: drag and drop without the complexity. Three functions, zero runtime dependency.",
+    locale: "en_US",
+    alternateLocale: "fr_FR",
   },
 };
 
@@ -442,6 +450,12 @@ function applyMeta() {
   set('meta[name="description"]', meta.description);
   set('meta[property="og:title"]', meta.ogTitle);
   set('meta[property="og:description"]', meta.ogDescription);
+  set('meta[property="og:locale"]', meta.locale);
+  set('meta[property="og:locale:alternate"]', meta.alternateLocale);
+  set('meta[property="og:image:alt"]', meta.imageAlt);
+  set('meta[name="twitter:title"]', meta.ogTitle);
+  set('meta[name="twitter:description"]', meta.ogDescription);
+  set('meta[name="twitter:image:alt"]', meta.imageAlt);
 }
 
 function applyButton() {
