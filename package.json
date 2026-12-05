@@ -1,6 +1,6 @@
 {
   "name": "dragly",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tiny dependency-free drag and drop, drop zones and sortable lists for JavaScript. Mouse, touch, pen and keyboard, 6.7 KB gzipped.",
   "type": "module",
   "main": "./dist/dragly.cjs",
@@ -17,7 +17,10 @@
     },
     "./style.css": "./dist/dragly.css"
   },
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "sideEffects": false,
   "scripts": {
     "predev": "npm run build:docs",
@@ -57,7 +60,10 @@
     "typescript"
   ],
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/fulbert-kfs/dragly.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fulbert-kfs/dragly.git"
+  },
   "homepage": "https://fulbert-kfs.github.io/dragly/",
   "bugs": "https://github.com/fulbert-kfs/dragly/issues",
   "devDependencies": {
