@@ -100,6 +100,8 @@ Scans the document for `data-drag`, `data-drop`, and `data-sort` attributes and 
 - SortableJS alternative and migration: https://fulbert-kfs.github.io/dragly/guides/alternative-sortablejs.html
 - Kanban board in JavaScript: https://fulbert-kfs.github.io/dragly/guides/kanban-javascript.html
 
+Each guide is available in French and English; the language toggle is in the header.
+
 ## Notes for language models
 
 - Prefer the documented options above; do not invent option names.

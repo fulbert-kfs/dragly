@@ -1,6 +1,7 @@
 import { dragify, dropify, sortify } from './vendor/dragly.esm.js';
 import { byId, $$, initNav, initReveal, initShare, initTheme, readLang, writeLang, writeClipboard } from './ui.js';
 import { examples } from './demo-examples.js';
+import { highlight } from './highlight.js';
 
 const i18n = {
   fr: {
@@ -217,68 +218,8 @@ function initCopy() {
 
 /* ---------------------------------------------------------
    Code tabs: rendered from demo-examples.js so cards and code
-   never drift apart.
+   never drift apart. Highlighting lives in highlight.js.
    --------------------------------------------------------- */
-const escapeHtml = (str) => str
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;');
-
-/* A tiny dependency-free highlighter, just enough for the three
-   languages the demo ships. Tokens are escaped before wrapping. */
-const RULES = {
-  html: [
-    [/<!--[\s\S]*?-->/y, 'comment'],
-    [/<!DOCTYPE[^>]*>/iy, 'meta'],
-    [/<\/?[A-Za-z][\w:-]*/y, 'tag'],
-    [/\/?>/y, 'punct'],
-    [/[A-Za-z_:][\w.:-]*(?=\s*=)/y, 'attr'],
-    [/".*?"|'.*?'/y, 'string'],
-    [/=/y, 'punct'],
-  ],
-  css: [
-    [/\/\*[\s\S]*?\*\//y, 'comment'],
-    [/".*?"|'.*?'/y, 'string'],
-    [/@[\w-]+/y, 'keyword'],
-    [/#[0-9a-fA-F]{3,8}\b/y, 'number'],
-    [/[a-zA-Z-]+(?=\s*:)/y, 'property'],
-    [/-?\d*\.?\d+(?:px|rem|em|%|vw|vh|s|ms|deg|fr)?/y, 'number'],
-    [/[a-zA-Z-]+(?=\()/y, 'fn'],
-    [/[{}();:,]/y, 'punct'],
-  ],
-  js: [
-    [/\/\/[^\n]*|\/\*[\s\S]*?\*\//y, 'comment'],
-    [/`(?:[^`\\]|\\.)*`/y, 'string'],
-    [/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/y, 'string'],
-    [/\b(?:import|from|const|let|var|function|return|if|else|for|of|in|new|true|false|null|undefined|export|default|async|await|class|this)\b/y, 'keyword'],
-    [/\b\d+(?:\.\d+)?\b/y, 'number'],
-    [/\b[A-Za-z_$][\w$]*(?=\s*\()/y, 'fn'],
-    [/[{}()\[\];,.:=+\-*/<>!?&|]/y, 'punct'],
-  ],
-};
-
-function highlight(code, lang) {
-  const rules = RULES[lang];
-  if (!rules) return escapeHtml(code);
-
-  let out = '';
-  let i = 0;
-  outer: while (i < code.length) {
-    for (const [re, cls] of rules) {
-      re.lastIndex = i;
-      const match = re.exec(code);
-      if (match && match.index === i) {
-        out += `<span class="tok-${cls}">${escapeHtml(match[0])}</span>`;
-        i += match[0].length;
-        continue outer;
-      }
-    }
-    out += escapeHtml(code[i]);
-    i += 1;
-  }
-  return out;
-}
-
 function renderCodePanels() {
   $$('[data-code-slot]').forEach((slot) => {
     const example = examples[slot.dataset.codeSlot];

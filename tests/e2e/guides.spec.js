@@ -50,6 +50,72 @@ test.describe('guide pages', () => {
     }
   });
 
+  for (const [file] of GUIDES) {
+    test(`${file} switches between French and English`, async ({ page }) => {
+      await page.goto(`/docs/guides/${file}`);
+
+      const originalTitle = await page.title();
+      const originalHeading = await page.locator('h1').innerText();
+      const github = page.locator('.nav-actions a[aria-label]');
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+      await expect(page.locator('#lang-toggle')).toHaveText('EN');
+      await expect(github).toHaveAttribute('aria-label', 'Voir le dépôt GitHub');
+
+      await page.locator('#lang-toggle').click();
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('#lang-toggle')).toHaveText('FR');
+      await expect(github).toHaveAttribute('aria-label', 'View GitHub repository');
+      expect(await page.title()).not.toBe(originalTitle);
+      expect(await page.locator('h1').innerText()).not.toBe(originalHeading);
+
+      await page.locator('#lang-toggle').click();
+
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+      await expect(page.locator('#lang-toggle')).toHaveText('EN');
+      await expect(github).toHaveAttribute('aria-label', 'Voir le dépôt GitHub');
+      await expect(page).toHaveTitle(originalTitle);
+      await expect(page.locator('h1')).toHaveText(originalHeading);
+    });
+  }
+
+  test('colours guide code and translates its comments and labels', async ({ page }) => {
+    await page.goto('/docs/guides/kanban-javascript.html');
+
+    const code = page.locator('.guide pre > code').first();
+    const tag = code.locator('.tok-tag').first();
+
+    await expect(tag).toBeVisible();
+    await expect(tag).toHaveCSS('color', 'rgb(125, 211, 252)');
+    await expect(code).toContainText('À faire');
+    await expect(code).toContainText('Maquetter la page');
+
+    await page.locator('#lang-toggle').click();
+
+    await expect(code).toContainText('To do');
+    await expect(code).toContainText('Mock up the page');
+    await expect(code.locator('.tok-tag').first()).toBeVisible();
+
+    await page.locator('#lang-toggle').click();
+
+    await expect(code).toContainText('À faire');
+    await expect(code).toContainText('Maquetter la page');
+  });
+
+  test('remembers the chosen language across guides', async ({ page }) => {
+    await page.goto('/docs/guides/kanban-javascript.html');
+    await page.locator('#lang-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.goto('/docs/guides/index.html');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#lang-toggle')).toHaveText('FR');
+    await expect(page).toHaveTitle(/Dragly guides/);
+    await expect(page.locator('.guide-card h2').first()).toHaveText('Vanilla JavaScript drag and drop');
+  });
+
   test('publishes llms.txt and a sitemap with the guides', async ({ request }) => {
     const llms = await request.get('/docs/llms.txt');
     expect(llms.status()).toBe(200);

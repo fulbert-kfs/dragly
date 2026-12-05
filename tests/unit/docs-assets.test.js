@@ -50,6 +50,8 @@ describe('published docs assets', () => {
       const html = readFileSync(resolve(docsDir, 'guides', file), 'utf8');
 
       expect(html).toContain('<style data-inlined="docs">');
+      expect(html).toContain('<script type="module" data-inlined="docs">');
+      expect(html).toContain('id="lang-toggle"');
       expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
       expect(html).not.toMatch(/<script[^>]+src=/);
       expect(html).toContain('rel="canonical"');

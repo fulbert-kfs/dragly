@@ -89,6 +89,7 @@ const guidePages = [
 
 const mainScript = await bundle('assets/js/main.js');
 const demoScript = await bundle('assets/js/demo.js');
+const guideScript = await bundle('assets/js/i18n-guides.js');
 const guideCss = await minifyCss('assets/css/guides.css');
 
 await inlineStyles('index.html', await minifyCss('assets/css/styles.css'));
@@ -98,4 +99,5 @@ await inlineScripts('demo.html', demoScript);
 
 for (const guide of guidePages) {
   await inlineStyles(guide, guideCss);
+  await inlineScripts(guide, guideScript);
 }

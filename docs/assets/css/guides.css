@@ -138,6 +138,19 @@
   overflow-wrap: anywhere;
 }
 
+/* Token colours shared with the interactive demo. The palette is
+   tuned for the dark code panel and stays readable in both themes. */
+.guide .tok-comment { color: #7b8494; font-style: italic; }
+.guide .tok-tag { color: #7dd3fc; }
+.guide .tok-attr { color: #c4b5fd; }
+.guide .tok-string { color: #a7f3d0; }
+.guide .tok-keyword { color: #f0abfc; }
+.guide .tok-number { color: #fbbf24; }
+.guide .tok-fn,
+.guide .tok-property { color: #7dd3fc; }
+.guide .tok-punct { color: #9aa4b2; }
+.guide .tok-meta { color: #c4b5fd; }
+
 .guide table {
   width: 100%;
   margin: 16px 0 24px;
