@@ -79,10 +79,23 @@ async function inlineScripts(htmlFile, script) {
   await writeFile(path, next);
 }
 
+const guidePages = [
+  'guides/index.html',
+  'guides/drag-and-drop-vanilla-js.html',
+  'guides/accessible-drag-and-drop.html',
+  'guides/alternative-sortablejs.html',
+  'guides/kanban-javascript.html',
+];
+
 const mainScript = await bundle('assets/js/main.js');
 const demoScript = await bundle('assets/js/demo.js');
+const guideCss = await minifyCss('assets/css/guides.css');
 
 await inlineStyles('index.html', await minifyCss('assets/css/styles.css'));
 await inlineStyles('demo.html', await minifyCss('assets/css/demo.css'));
 await inlineScripts('index.html', mainScript);
 await inlineScripts('demo.html', demoScript);
+
+for (const guide of guidePages) {
+  await inlineStyles(guide, guideCss);
+}

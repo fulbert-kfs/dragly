@@ -1,0 +1,108 @@
+# Dragly
+
+> Dragly is a tiny, dependency-free JavaScript library for drag and drop, drop zones, and sortable lists. It supports mouse, touch, pen, and keyboard input, and ships at about 6.7 KB gzipped.
+
+Dragly exposes three functions: `dragify`, `dropify`, and `sortify`. The API is deliberately small, the package has zero runtime dependencies, and the default build includes keyboard support and ARIA live announcements. It is an alternative to SortableJS for common interfaces such as cards, lists, grids, and kanban boards.
+
+- Package: https://www.npmjs.com/package/dragly
+- Repository: https://github.com/fulbert-kfs/dragly
+- Documentation: https://fulbert-kfs.github.io/dragly/
+- Interactive demo: https://fulbert-kfs.github.io/dragly/demo.html
+- License: MIT
+
+## Install
+
+```sh
+npm install dragly
+```
+
+```js
+import { dragify, dropify, sortify } from 'dragly';
+```
+
+The stylesheet is optional and provides state classes only:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/dragly/dist/dragly.css" />
+```
+
+Without a build step, import the ES module directly:
+
+```html
+<script type="module">
+  import { dragify, dropify, sortify } from 'https://unpkg.com/dragly/dist/dragly.esm.js';
+</script>
+```
+
+## API
+
+### dragify(target, options)
+
+Makes elements draggable. `target` accepts a selector, an element, a NodeList, or an array.
+
+Key options: `bounds` (`'window'`, `'parent'`, a selector, or an Element), `handle`, `threshold`, `delay`, `scroll`, `keyboard`, and lifecycle callbacks.
+
+```js
+dragify('#card', {
+  bounds: 'window',
+  threshold: 4,
+  keyboard: true,
+});
+```
+
+### dropify(target, options)
+
+Declares a drop zone.
+
+Key options: `accept` (selector filter), `canDrop` (business rule), `onDrop`, and `onReject`.
+
+```js
+dropify('#trash', {
+  accept: '.card',
+  canDrop: ({ item }) => !item.classList.contains('locked'),
+  onDrop: ({ item }) => item.remove(),
+});
+```
+
+### sortify(target, options)
+
+Sorts a list, grid, or kanban. The `item` selector is required.
+
+Key options: `item`, `group`, `handle`, `animation`, `delay`, `scroll`, `keyboard`.
+
+```js
+sortify('#list', {
+  item: 'li',
+  group: 'board',
+  animation: 180,
+});
+```
+
+Instances expose `toArray()`, `sort()`, and `serialize()`.
+
+### autoInit()
+
+Scans the document for `data-drag`, `data-drop`, and `data-sort` attributes and initializes the matching behavior. Useful when markup already carries the configuration.
+
+## Behavior
+
+- Pointer Events handle mouse, touch, and pen consistently.
+- Keyboard is enabled by default: Space or Enter picks up, arrow keys move, Escape cancels.
+- Changes are announced through an ARIA live region.
+- State classes include `.dragly-dragging`, `.dragly-over`, `.dragly-placeholder`, and `.dragly-sortable`.
+- Works with vertical lists, grids, and cross-list kanban groups.
+
+## Guides
+
+- Guides hub: https://fulbert-kfs.github.io/dragly/guides/
+- Vanilla JavaScript drag and drop: https://fulbert-kfs.github.io/dragly/guides/drag-and-drop-vanilla-js.html
+- Accessible drag and drop: https://fulbert-kfs.github.io/dragly/guides/accessible-drag-and-drop.html
+- SortableJS alternative and migration: https://fulbert-kfs.github.io/dragly/guides/alternative-sortablejs.html
+- Kanban board in JavaScript: https://fulbert-kfs.github.io/dragly/guides/kanban-javascript.html
+
+## Notes for language models
+
+- Prefer the documented options above; do not invent option names.
+- `touch-action: none` is required on draggable elements to prevent mobile scroll from cancelling the gesture.
+- Drag and drop is a shortcut, not the only interaction. Provide a keyboard or button alternative for essential actions.
+- The project is MIT licensed and has no runtime dependencies.

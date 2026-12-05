@@ -41,4 +41,34 @@ describe('published docs assets', () => {
       expect(html).not.toMatch(/<script[^>]+src="\.\/assets\/js\//);
     }
   });
+
+  it('inlines guide styles and keeps the guides self-contained', () => {
+    const guides = readdirSync(resolve(docsDir, 'guides')).filter((file) => file.endsWith('.html'));
+    expect(guides.length).toBeGreaterThanOrEqual(5);
+
+    for (const file of guides) {
+      const html = readFileSync(resolve(docsDir, 'guides', file), 'utf8');
+
+      expect(html).toContain('<style data-inlined="docs">');
+      expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
+      expect(html).not.toMatch(/<script[^>]+src=/);
+      expect(html).toContain('rel="canonical"');
+      expect(html).toContain('application/ld+json');
+    }
+  });
+
+  it('lists every guide in the sitemap and the llms file', () => {
+    const sitemap = readFileSync(resolve(docsDir, 'sitemap.xml'), 'utf8');
+    const llms = readFileSync(resolve(docsDir, 'llms.txt'), 'utf8');
+    const guides = readdirSync(resolve(docsDir, 'guides')).filter((file) => file.endsWith('.html'));
+
+    for (const file of guides) {
+      const url = file === 'index.html'
+        ? 'https://fulbert-kfs.github.io/dragly/guides/'
+        : `https://fulbert-kfs.github.io/dragly/guides/${file}`;
+
+      expect(sitemap).toContain(`<loc>${url}</loc>`);
+      expect(llms).toContain(url);
+    }
+  });
 });
