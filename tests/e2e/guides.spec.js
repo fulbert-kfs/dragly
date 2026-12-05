@@ -116,6 +116,22 @@ test.describe('guide pages', () => {
     await expect(page.locator('.guide-card h2').first()).toHaveText('Vanilla JavaScript drag and drop');
   });
 
+  test('uses the English social image when the guide is in English', async ({ page }) => {
+    await page.goto('/docs/guides/kanban-javascript.html');
+
+    const image = page.locator('meta[property="og:image"]');
+    await expect(image).toHaveAttribute('content', /\/og-image\.png$/);
+
+    await page.locator('#lang-toggle').click();
+
+    await expect(image).toHaveAttribute('content', /\/og-image-en\.png$/);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', /\/og-image-en\.png$/);
+
+    await page.locator('#lang-toggle').click();
+
+    await expect(image).toHaveAttribute('content', /\/og-image\.png$/);
+  });
+
   test('publishes llms.txt and a sitemap with the guides', async ({ request }) => {
     const llms = await request.get('/docs/llms.txt');
     expect(llms.status()).toBe(200);

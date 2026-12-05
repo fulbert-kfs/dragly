@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const DOCS_URL = 'https://fulbert-kfs.github.io/dragly/';
 const DEMO_URL = 'https://fulbert-kfs.github.io/dragly/demo.html';
 const IMAGE_URL = 'https://fulbert-kfs.github.io/dragly/assets/img/og-image.png';
+const IMAGE_EN_URL = 'https://fulbert-kfs.github.io/dragly/assets/img/og-image-en.png';
 
 test.describe('SEO metadata', () => {
   test('documents canonical, social, icon and structured metadata', async ({ page }) => {
@@ -32,6 +33,8 @@ test.describe('SEO metadata', () => {
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Dragly documentation');
     await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'Dragly documentation');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', IMAGE_EN_URL);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', IMAGE_EN_URL);
   });
 
   test('keeps the 404 fallback out of search results', async ({ page }) => {
@@ -54,6 +57,7 @@ test.describe('SEO metadata', () => {
     await expect(page).toHaveTitle('Interactive demo · Dragly documentation');
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Interactive demo · Dragly');
-    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', IMAGE_URL);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', IMAGE_EN_URL);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', IMAGE_EN_URL);
   });
 });

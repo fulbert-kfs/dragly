@@ -42,6 +42,16 @@ describe('published docs assets', () => {
     }
   });
 
+  it('ships French and English social preview images at 1200x630', () => {
+    for (const file of ['og-image.png', 'og-image-en.png']) {
+      const image = readFileSync(resolve(docsDir, 'assets/img', file));
+
+      expect(image.subarray(1, 4).toString()).toBe('PNG');
+      expect(image.readUInt32BE(16)).toBe(1200);
+      expect(image.readUInt32BE(20)).toBe(630);
+    }
+  });
+
   it('inlines guide styles and keeps the guides self-contained', () => {
     const guides = readdirSync(resolve(docsDir, 'guides')).filter((file) => file.endsWith('.html'));
     expect(guides.length).toBeGreaterThanOrEqual(5);

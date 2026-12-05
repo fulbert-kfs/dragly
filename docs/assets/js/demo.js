@@ -58,6 +58,7 @@ const i18n = {
     meta_og_title: 'Démo interactive · Dragly',
     meta_og_description: 'Déplacez, déposez et triez en direct. Démos souris, tactile et clavier avec le code de chaque exemple.',
     meta_image_alt: 'Dragly : le drag and drop sans la complexité. Trois fonctions, zéro dépendance runtime.',
+    meta_image: 'https://fulbert-kfs.github.io/dragly/assets/img/og-image.png',
     meta_locale: 'fr_FR', meta_alternate_locale: 'en_US',
   },
   en: {
@@ -114,6 +115,7 @@ const i18n = {
     meta_og_title: 'Interactive demo · Dragly',
     meta_og_description: 'Drag, drop and sort live. Mouse, touch and keyboard demos with the code for each example.',
     meta_image_alt: 'Dragly: drag and drop without the complexity. Three functions, zero runtime dependency.',
+    meta_image: 'https://fulbert-kfs.github.io/dragly/assets/img/og-image-en.png',
     meta_locale: 'en_US', meta_alternate_locale: 'fr_FR',
   },
 };
@@ -140,9 +142,11 @@ function applyI18n() {
   setMeta('meta[property="og:description"]', t('meta_og_description'));
   setMeta('meta[property="og:locale"]', t('meta_locale'));
   setMeta('meta[property="og:locale:alternate"]', t('meta_alternate_locale'));
+  setMeta('meta[property="og:image"]', t('meta_image'));
   setMeta('meta[property="og:image:alt"]', t('meta_image_alt'));
   setMeta('meta[name="twitter:title"]', t('meta_og_title'));
   setMeta('meta[name="twitter:description"]', t('meta_og_description'));
+  setMeta('meta[name="twitter:image"]', t('meta_image'));
   setMeta('meta[name="twitter:image:alt"]', t('meta_image_alt'));
 
   $$('[data-i18n]').forEach((el) => {

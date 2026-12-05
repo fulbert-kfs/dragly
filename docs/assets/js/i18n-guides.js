@@ -499,6 +499,10 @@ function applyMeta() {
   setMeta('property', 'og:description', copy.ogDescription);
   setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'fr_FR');
   setMeta('property', 'og:locale:alternate', lang === 'en' ? 'fr_FR' : 'en_US');
+
+  const image = `https://fulbert-kfs.github.io/dragly/assets/img/og-image${lang === 'en' ? '-en' : ''}.png`;
+  setMeta('property', 'og:image', image);
+  setMeta('name', 'twitter:image', image);
   setMeta('name', 'twitter:title', copy.ogTitle);
   setMeta('name', 'twitter:description', copy.ogDescription);
 }

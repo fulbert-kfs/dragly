@@ -26,6 +26,7 @@
     "build:docs-vendor": "esbuild src/index.js --bundle --format=esm --minify --banner:js=\"/* Generated from src/index.js by npm run build:docs-vendor. Do not edit. */\" --outfile=docs/assets/js/vendor/dragly.esm.js",
     "build:docs": "npm run build:docs-vendor && node scripts/build-docs.mjs",
     "build:demo": "npm run build:docs && vite build",
+    "build:og": "node scripts/build-og-image.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

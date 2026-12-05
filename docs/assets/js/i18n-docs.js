@@ -353,6 +353,7 @@ const META = {
     ogDescription: "Le drag and drop en trois fonctions. Guide complet, recettes et référence API.",
     imageAlt:
       "Dragly : le drag and drop sans la complexité. Trois fonctions, zéro dépendance runtime.",
+    image: "https://fulbert-kfs.github.io/dragly/assets/img/og-image.png",
     locale: "fr_FR",
     alternateLocale: "en_US",
   },
@@ -364,6 +365,7 @@ const META = {
     ogDescription: "Drag and drop in three functions. Complete guide, recipes and API reference.",
     imageAlt:
       "Dragly: drag and drop without the complexity. Three functions, zero runtime dependency.",
+    image: "https://fulbert-kfs.github.io/dragly/assets/img/og-image-en.png",
     locale: "en_US",
     alternateLocale: "fr_FR",
   },
@@ -455,9 +457,11 @@ function applyMeta() {
   set('meta[property="og:description"]', meta.ogDescription);
   set('meta[property="og:locale"]', meta.locale);
   set('meta[property="og:locale:alternate"]', meta.alternateLocale);
+  set('meta[property="og:image"]', meta.image);
   set('meta[property="og:image:alt"]', meta.imageAlt);
   set('meta[name="twitter:title"]', meta.ogTitle);
   set('meta[name="twitter:description"]', meta.ogDescription);
+  set('meta[name="twitter:image"]', meta.image);
   set('meta[name="twitter:image:alt"]', meta.imageAlt);
 }
 

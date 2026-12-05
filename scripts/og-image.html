@@ -62,7 +62,7 @@
     position: absolute;
     left: 88px;
     top: 72px;
-    width: 690px;
+    width: 710px;
   }
   .brand { display: flex; align-items: center; gap: 18px; }
   .mark {
@@ -205,6 +205,16 @@
     letter-spacing: -0.02em;
     color: var(--accent);
   }
+  /* Two languages in one template: render with ?lang=fr or ?lang=en. */
+  .t-fr, .t-en { display: none; }
+  html[lang="fr"] .t-fr,
+  html[lang="en"] .t-en { display: inline; }
+  html[lang="fr"] .drop-copy strong.t-fr,
+  html[lang="en"] .drop-copy strong.t-en { display: block; }
+  html[lang="fr"] .drop-copy strong.t-en,
+  html[lang="en"] .drop-copy strong.t-fr { display: none; }
+  /* The English headline needs a little more room to stay on two lines. */
+  html[lang="en"] h1 { font-size: 58px; }
   .drop-copy small {
     display: block;
     margin-top: 7px;
@@ -248,11 +258,18 @@
       <span class="word">dragly</span>
     </div>
 
-    <h1>Le drag and drop,<br /><span class="accent">sans la complexité.</span></h1>
-    <p class="lead">Trois fonctions. Zéro dépendance runtime. Tactile, clavier et accessible.</p>
+    <h1>
+      <span class="t-fr">Le drag and drop,<br /><span class="accent">sans la complexité.</span></span>
+      <span class="t-en">Drag and drop,<br /><span class="accent">without the complexity.</span></span>
+    </h1>
+    <p class="lead">
+      <span class="t-fr">Trois fonctions. Zéro dépendance runtime. Tactile, clavier et accessible.</span>
+      <span class="t-en">Three functions. Zero runtime dependencies. Touch, keyboard and accessible.</span>
+    </p>
     <div class="chips">
       <span class="chip code">npm i dragly</span>
-      <span class="chip">6,7 KB gzip</span>
+      <span class="chip t-fr">6,7 KB gzip</span>
+      <span class="chip t-en">6.7 KB gzip</span>
       <span class="chip">MIT</span>
     </div>
   </main>
@@ -266,7 +283,8 @@
     <div class="trail"></div>
     <div class="drop">
       <div class="drop-copy">
-        <strong>Déposer ici</strong>
+        <strong class="t-fr">Déposer ici</strong>
+        <strong class="t-en">Drop here</strong>
         <small>dropify()</small>
       </div>
     </div>
@@ -276,5 +294,10 @@
     <span><b>github.com/fulbert-kfs/dragly</b></span>
     <span><b>npmjs.com/package/dragly</b></span>
   </footer>
+
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+    document.documentElement.lang = lang;
+  </script>
 </body>
 </html>
